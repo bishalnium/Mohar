@@ -75,14 +75,14 @@ private val PAGES = listOf(
     OnboardingPage(
         step = "03 · KILL-SWITCH GUARD",
         title = "Shared Emergency Circuit Breaker",
-        body = "Flip the tactile Kill-Switch on the Guard tab to immediately halt all autonomous agent checkouts with HTTP 423 across both Android & Web.",
+        body = "Flip the tactile Kill-Switch on the Guard tab to immediately halt all autonomous agent checkouts across both Mobile & Web.",
         highlight = "5-stage Anti-Phishing & Spend-Cap Policy Engine",
         icon = Icons.Rounded.Shield,
     ),
     OnboardingPage(
         step = "04 · AUDIT TRAIL",
         title = "Bank-Statement On-Chain Proofs",
-        body = "Inspect every live x402 settlement, Altana session tx, and ERC-8021 attribution tag directly in the Activity tab with 1-tap Blockscout links.",
+        body = "Inspect every verified settlement and smart-treasury receipt directly in the Activity tab with 1-tap Celoscan links.",
         highlight = "This tour only appears once per new wallet",
         icon = Icons.AutoMirrored.Rounded.ReceiptLong,
     ),

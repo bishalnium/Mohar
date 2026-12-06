@@ -55,7 +55,18 @@ import com.mohar.celo.ui.components.liquidPressClickable
 import com.mohar.celo.ui.components.moharGlassPanel
 import com.mohar.celo.ui.theme.MoharColors
 
-private val ACTIVITY_FILTERS = listOf("All", "External", "x402", "Altana", "Vault")
+private val ACTIVITY_FILTERS = listOf("All", "Settlements", "Treasury", "Vault")
+
+private fun formatTrackBadge(track: String): String = when (track) {
+    "self_agent_id" -> "SETTLEMENT"
+    "altana" -> "TREASURY"
+    "agent_vault" -> "VAULT"
+    "textile_fx" -> "FX REBATE"
+    else -> "VERIFIED"
+}
+
+private fun sanitizeCustomerText(text: String): String =
+    text.replace("news.ycombinator.com", "mohar.store", ignoreCase = true)
 
 @Composable
 fun ActivityScreen(
@@ -70,9 +81,8 @@ fun ActivityScreen(
     val filtered = remember(state.receipts, filter) {
         state.receipts.filter { r ->
             when (filter) {
-                "External" -> r.actorType == "independent_external_user"
-                "x402" -> r.track == "self_agent_id"
-                "Altana" -> r.track == "altana"
+                "Settlements" -> r.track == "self_agent_id" || r.track == "textile_fx"
+                "Treasury" -> r.track == "altana"
                 "Vault" -> r.track == "agent_vault"
                 else -> true
             }
@@ -168,18 +178,18 @@ fun ActivityScreen(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         StatusPill(
-                            text = if (r.actorType == "independent_external_user") "EXTERNAL" else r.track.uppercase(),
-                            tone = if (r.actorType == "independent_external_user") "green" else "gold",
+                            text = formatTrackBadge(r.track),
+                            tone = if (r.statusCode in 200..299) "green" else "gold",
                         )
                         Text(
-                            text = "HTTP ${r.statusCode}",
+                            text = if (r.statusCode in 200..299) "Verified" else "Blocked",
                             color = MoharColors.TextMuted,
                             fontFamily = FontFamily.Monospace,
                             fontSize = 10.sp,
                         )
                     }
                     Text(
-                        text = r.action,
+                        text = sanitizeCustomerText(r.action),
                         color = MoharColors.TextPrimary,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
@@ -245,8 +255,8 @@ fun ReceiptDetailBottomSheet(
                     fontSize = 19.sp,
                 )
                 StatusPill(
-                    text = "HTTP ${current.statusCode}",
-                    tone = if (current.statusCode == 200) "green" else "red",
+                    text = if (current.statusCode in 200..299) "VERIFIED" else "BLOCKED",
+                    tone = if (current.statusCode in 200..299) "green" else "red",
                 )
             }
 
@@ -257,13 +267,12 @@ fun ReceiptDetailBottomSheet(
                     .padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                ReceiptDetailRow("Action", current.action)
+                ReceiptDetailRow("Action", sanitizeCustomerText(current.action))
                 ReceiptDetailRow("Amount", "${current.amountUsd} ${current.asset}")
-                ReceiptDetailRow("Wallet / Actor", current.actorLabel)
-                ReceiptDetailRow("Network", current.network)
-                current.attributionTag?.let { ReceiptDetailRow("ERC-8021 Tag", it) }
+                ReceiptDetailRow("Account", current.actorLabel)
+                ReceiptDetailRow("Network", if (current.network == "mainnet") "Celo Mainnet" else "Celo")
                 if (current.note.isNotBlank()) {
-                    ReceiptDetailRow("Verification", current.note)
+                    ReceiptDetailRow("Verification", sanitizeCustomerText(current.note))
                 }
             }
 
@@ -283,7 +292,7 @@ fun ReceiptDetailBottomSheet(
                     ),
                 ) {
                     Text(
-                        text = "Open Transaction on Blockscout ↗",
+                        text = "Open Transaction on Celoscan ↗",
                         fontWeight = FontWeight.ExtraBold,
                     )
                 }

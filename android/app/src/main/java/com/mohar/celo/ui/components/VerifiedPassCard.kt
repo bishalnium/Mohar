@@ -86,7 +86,7 @@ fun VerifiedPassCard(
                     )
                 }
                 StatusPill(
-                    text = if (agentPaused) "PAUSED · 423" else "PASS ACTIVE",
+                    text = if (agentPaused) "AGENT PAUSED" else "PASS ACTIVE",
                     tone = if (agentPaused) "red" else "green",
                 )
             }

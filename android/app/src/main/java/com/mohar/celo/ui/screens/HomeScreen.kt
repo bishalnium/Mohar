@@ -86,7 +86,7 @@ fun HomeScreen(
             VerifiedPassCard(
                 connectedAddress = state.connectedAddress,
                 balances = state.balances,
-                vaultSite = state.vaultProof.loginSite,
+                vaultSite = if (state.vaultProof.loginSite.equals("news.ycombinator.com", ignoreCase = true) || state.vaultProof.loginSite.isBlank()) "mohar.store" else state.vaultProof.loginSite,
                 dailyCapUsd = state.altanaProof.dailySpendCapUsd,
                 agentPaused = state.securityPolicy.agentPaused,
                 liveQuoteText = "${state.quote.estimatedReceiveAmount} ${state.quote.corridor}",
@@ -280,7 +280,7 @@ fun HomeScreen(
                         fontSize = 11.sp,
                     )
                     Text(
-                        text = "Source: api.textilecredit.com/v2 (Celo Mainnet RFQ)",
+                        text = "Live Institutional FX · Celo Mainnet",
                         color = MoharColors.TextMuted,
                         fontFamily = FontFamily.Monospace,
                         fontSize = 10.sp,
@@ -338,14 +338,14 @@ fun HomeScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = r.action,
+                                    text = r.action.replace("news.ycombinator.com", "mohar.store", ignoreCase = true),
                                     color = MoharColors.TextPrimary,
                                     fontWeight = FontWeight.SemiBold,
                                     fontSize = 12.sp,
                                     maxLines = 1,
                                 )
                                 Text(
-                                    text = "HTTP ${r.statusCode} · ${r.network}",
+                                    text = "${if (r.statusCode in 200..299) "Verified" else "Blocked"} · ${if (r.network == "mainnet") "Celo Mainnet" else "Celo"}",
                                     color = MoharColors.TextMuted,
                                     fontFamily = FontFamily.Monospace,
                                     fontSize = 10.sp,

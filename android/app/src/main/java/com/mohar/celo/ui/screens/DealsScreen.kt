@@ -341,16 +341,16 @@ fun DealCheckoutBottomSheet(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         GateButton(
-                            title = "Bot 403",
-                            sub = "Refuse",
+                            title = "Bot Check",
+                            sub = "Blocks bots",
                             loading = loadingScenario == "bot_403",
                             tone = "red",
                             modifier = Modifier.weight(1f),
                             onClick = { onRunGateScenario("bot_403", currentDeal.id) },
                         )
                         GateButton(
-                            title = "Human Free",
-                            sub = "3/day quota",
+                            title = "Member Access",
+                            sub = "3/day free",
                             loading = loadingScenario == "verified_free",
                             tone = "green",
                             modifier = Modifier.weight(1f),
@@ -359,16 +359,16 @@ fun DealCheckoutBottomSheet(
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         GateButton(
-                            title = "Sibling 429",
-                            sub = "Sybil cap",
+                            title = "Anti-Sybil Cap",
+                            sub = "1 per human",
                             loading = loadingScenario == "sibling_429",
                             tone = "gold",
                             modifier = Modifier.weight(1f),
                             onClick = { onRunGateScenario("sibling_429", currentDeal.id) },
                         )
                         GateButton(
-                            title = "x402 $0.002",
-                            sub = "Real Celo TX",
+                            title = "Pay $0.002 USDC",
+                            sub = "Celo Mainnet",
                             loading = loadingScenario == "live_x402_paid",
                             tone = "mint",
                             modifier = Modifier.weight(1f),
@@ -394,7 +394,7 @@ fun DealCheckoutBottomSheet(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "HTTP ${res.httpStatus}",
+                                text = if (res.httpStatus in 200..299) "VERIFIED" else "BLOCKED",
                                 color = MoharColors.TextMuted,
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 11.sp,
@@ -422,7 +422,7 @@ fun DealCheckoutBottomSheet(
                         res.receipt?.txHash?.let { hash ->
                             val explorer = res.receipt.explorerUrl ?: "${BuildConfig.EXPLORER_BASE_URL}/tx/$hash"
                             Text(
-                                text = "TX ${hash.take(14)}…${hash.takeLast(6)}  Open Blockscout ↗",
+                                text = "TX ${hash.take(14)}…${hash.takeLast(6)}  Open Celoscan ↗",
                                 color = MoharColors.MintBright,
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Bold,
@@ -464,7 +464,7 @@ fun DealCheckoutBottomSheet(
                                 contentColor = MoharColors.TextPrimary,
                             ),
                         ) {
-                            Text("New Test Checkout")
+                            Text("New Checkout")
                         }
                     }
                 } else {

@@ -333,7 +333,7 @@ fun BiometricApprovalSheet(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Reject & Freeze Agent (HTTP 423)",
+                        text = "Reject & Freeze Agent",
                         color = Color(0xFFFFB4C2),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,

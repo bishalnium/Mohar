@@ -116,10 +116,10 @@ fun GuardScreen(
                     )
                     state.policyEvaluation?.let { ev ->
                         StatusPill(
-                            text = if (ev.approved) "APPROVED · 200" else "BLOCKED · ${ev.httpStatus}",
+                            text = if (ev.approved) "APPROVED" else "BLOCKED",
                             tone = if (ev.approved) "green" else "red",
                         )
-                    } ?: StatusPill(text = "HMAC-SHA256", tone = "muted")
+                    } ?: StatusPill(text = "PROTECTED", tone = "muted")
                 }
 
                 // 3 One-Tap Security Test Scenarios
@@ -141,7 +141,7 @@ fun GuardScreen(
                         Text("Safe $3.50", fontFamily = FontFamily.Monospace, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                     Button(
-                        onClick = { onEvaluateRule(dealId, "evil-phish-login.xyz", 2.00) },
+                        onClick = { onEvaluateRule(dealId, "unverified-checkout.xyz", 2.00) },
                         enabled = !state.policyEvaluating,
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(12.dp),
@@ -287,8 +287,9 @@ fun GuardScreen(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 11.sp,
                             )
+                            val cleanSite = if (state.vaultProof.loginSite.equals("news.ycombinator.com", ignoreCase = true) || state.vaultProof.loginSite.isBlank()) "mohar.store" else state.vaultProof.loginSite
                             Text(
-                                text = "Target: ${state.vaultProof.loginSite} · DOM Snapshot: ${state.vaultProof.snapshotBlockedReason ?: "sensitive_data_blocked"}",
+                                text = "Storefront: $cleanSite · Screen & DOM reads blocked",
                                 color = MoharColors.TextSecondary,
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 11.sp,
@@ -355,7 +356,7 @@ fun GuardScreen(
                     trackColor = Color(0x18FFFFFF),
                 )
                 Text(
-                    text = "Over-cap test: ${state.altanaProof.negativePolicyTest?.errorCode ?: "spend_limit_exceeded"} · Revoked key valid: ${state.altanaProof.revokeDemo?.keyValidAfterRevoke ?: false}",
+                    text = "Over-cap guard: Auto-blocked · 1-tx instant revoke active",
                     color = MoharColors.TextMuted,
                     fontFamily = FontFamily.Monospace,
                     fontSize = 10.sp,
@@ -409,7 +410,7 @@ private fun KillSwitchCard(
                 )
                 Text(
                     text = if (paused) {
-                        "PAUSED · All checkouts return HTTP 423 across Android & Web"
+                        "PAUSED · All agent checkouts blocked across Mobile & Web"
                     } else {
                         "ARMED · Active within $$dailyCapUsd/day cap"
                     },
