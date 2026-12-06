@@ -81,7 +81,7 @@ SEGMENTS = [
         "padAfterSec": 0.75,
         "text": "Meet Mohar — Hindi for official seal. Built as both a full web platform and a native 120 FPS Android companion app on Celo, Mohar pairs one-per-human zero-knowledge discounts with zero-secret checkout, two-basis-point local FX rebates, and instant phone fingerprint co-signing.",
         "captions": [
-            "Meet Mohar (मुहर) — verified human commerce on Celo.",
+            "Meet Mohar — verified human commerce on Celo.",
             "One unified Web Platform + Native 120 FPS Android App.",
             "1-per-human Self ZK seals, zero-secret checkout & 2 bps FX rebates.",
         ],

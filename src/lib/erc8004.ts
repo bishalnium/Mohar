@@ -25,7 +25,7 @@ export function buildRegistrationPayload() {
   const appUrl = getAppUrl();
   return {
     type: "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
-    name: "Mohar (मुहर)",
+    name: "Mohar",
     description:
       "Sybil-proof deal & procurement desk on Celo: Self Agent ID gates access, Agent Vault isolates credentials and caps, Altana enforces session keys, and Textile FX settles local stablecoin rebates.",
     image: `${appUrl}/favicon.svg`,

@@ -6,7 +6,7 @@ export async function GET() {
   const appUrl = getAppUrl();
   const net = getActiveNetwork();
 
-  const txt = `# Mohar (मुहर)
+  const txt = `# Mohar
 > Deals stamped by a real person, settled on Celo.
 
 Network: ${net.label} (Chain ID ${net.chainId}, ${net.caip2})

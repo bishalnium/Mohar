@@ -104,7 +104,7 @@ export const Act3Solution: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
                 color: COLORS.goldBright,
               }}
             >
-              मुहर · OFFICIAL SEAL
+              OFFICIAL CRYPTOGRAPHIC SEAL
             </span>
           </div>
 

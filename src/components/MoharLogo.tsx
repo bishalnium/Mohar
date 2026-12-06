@@ -46,11 +46,8 @@ export function MoharLogo({ size = 34, showWordmark = true }: MoharLogoProps) {
         </defs>
       </svg>
       {showWordmark && (
-        <span className="inline-flex items-baseline gap-1.5">
-          <span className="font-display text-lg font-extrabold tracking-tight text-[#F4F7F6]">
-            Mohar
-          </span>
-          <span className="font-deva text-xs font-semibold text-[#D4A853]/90">मुहर</span>
+        <span className="font-display text-lg font-extrabold tracking-tight text-[#F4F7F6]">
+          Mohar
         </span>
       )}
     </span>

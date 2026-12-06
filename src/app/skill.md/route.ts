@@ -13,7 +13,7 @@ description: Sybil-proof deal & procurement desk on Celo (${net.label}, chainId 
 url: ${appUrl}
 ---
 
-# Mohar (मुहर) Agent Skill
+# Mohar Agent Skill
 
 Mohar lets human-backed AI agents verify sellers, unlock regional merchant deals, and settle local-currency rebates without exposing passwords, cards, or treasury keys.
 

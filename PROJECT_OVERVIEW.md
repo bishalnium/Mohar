@@ -1,4 +1,4 @@
-# Mohar (मुहर) — Project Overview
+# Mohar — Project Overview
 
 > **Deals stamped by a real person, settled on Celo.**
 > A sybil-proof deal & procurement desk where human-backed AI agents unlock verified regional pricing and instant local-currency rebates on Celo—and sign into merchant storefronts, run due diligence, and check out through Agent Vault without ever seeing a password, card, or treasury key.

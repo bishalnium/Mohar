@@ -1,4 +1,4 @@
-# Mohar (मुहर) — Sybil-Proof Verified Agent Deal & Procurement Desk on Celo
+# Mohar — Sybil-Proof Verified Agent Deal & Procurement Desk on Celo
 
 **Mohar** (Hindi for *official seal*) is a real-world commerce and procurement workbench built for Celo's **Agents Open for Business** hackathon.
 

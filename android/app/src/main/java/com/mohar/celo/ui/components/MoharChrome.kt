@@ -618,22 +618,13 @@ fun MoharTopBar(
                 MoharSealMark(sizeDp = 34)
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text(
-                            text = "Mohar",
-                            color = MoharColors.TextPrimary,
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 18.sp,
-                            letterSpacing = (-0.4).sp,
-                        )
-                        Spacer(modifier = Modifier.width(5.dp))
-                        Text(
-                            text = "मुहर",
-                            color = MoharColors.GoldBright,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 12.sp,
-                        )
-                    }
+                    Text(
+                        text = "Mohar",
+                        color = MoharColors.TextPrimary,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 18.sp,
+                        letterSpacing = (-0.4).sp,
+                    )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
                             modifier = Modifier

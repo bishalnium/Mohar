@@ -10,7 +10,7 @@ export async function GET() {
   return new Response(
     JSON.stringify(
       {
-        name: "Mohar (मुहर)",
+        name: "Mohar",
         description:
           "Sybil-proof deal & procurement desk on Celo combining Agent Vault secret isolation, Self Agent ID proof-of-human gating, Altana session-key treasuries, and Textile FX local-currency settlement.",
         url: appUrl,

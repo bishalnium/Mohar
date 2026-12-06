@@ -149,7 +149,7 @@ app.get("/openapi.json", (c) => {
   return c.json({
     openapi: "3.1.0",
     info: {
-      title: "Mohar (मुहर) Verified Agent Commerce API",
+      title: "Mohar Verified Agent Commerce API",
       version: "0.1.0",
       description:
         "Sybil-proof deal & procurement API on Celo gated by Self Agent ID, paid via x402, backed by Agent Vault, Altana session keys, and Textile FX corridors.",

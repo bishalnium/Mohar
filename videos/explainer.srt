@@ -40,7 +40,7 @@ Result: merchants block AI buyers and regional commerce stalls.
 
 11
 00:00:51,517 --> 00:00:57,096
-Meet Mohar (मुहर) — verified human commerce on Celo.
+Meet Mohar — verified human commerce on Celo.
 
 12
 00:00:57,096 --> 00:01:02,891

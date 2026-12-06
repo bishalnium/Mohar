@@ -1,4 +1,4 @@
-# AGENT.md — Mohar (मुहर) Architecture & Automated Reviewer Guide
+# AGENT.md — Mohar Architecture & Automated Reviewer Guide
 
 Mohar is a **zero-secret Agent Firewall, 1-per-human sybil-protected regional commerce platform, and 120 FPS native Android Hardware Biometric Co-Signer** built on Celo for the *Agents Open for Business* hackathon.
 
