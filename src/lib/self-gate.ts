@@ -1,10 +1,196 @@
 import type { SelfAgent, SelfAgentVerifier, VerificationResult } from "@selfxyz/agent-sdk";
+import {
+  createPublicClient,
+  http,
+  keccak256,
+  pad,
+  parseAbi,
+  recoverMessageAddress,
+  toBytes,
+  type Address,
+  type Hex,
+} from "viem";
+import { privateKeyToAccount } from "viem/accounts";
 import { loadLocalEnv } from "../config/env";
 import { getActiveNetwork } from "../config/networks";
 import { checkBotRateLimit, consumeHumanFreeQuota, hasRebateClaim } from "./store";
 
+const SELF_REGISTRY_ABI = parseAbi([
+  "function isVerifiedAgent(bytes32 agentPubKey) view returns (bool)",
+  "function getAgentId(bytes32 agentPubKey) view returns (uint256)",
+  "function hasHumanProof(uint256 agentId) view returns (bool)",
+  "function getHumanNullifier(uint256 agentId) view returns (uint256)",
+  "function getAgentCountForHuman(uint256 nullifier) view returns (uint256)",
+  "function isProofFresh(uint256 agentId) view returns (bool)",
+]);
+
 async function loadSelfSdk() {
   return import("@selfxyz/agent-sdk");
+}
+
+function canonicalizeSelfUrl(url: string): string {
+  if (!url) return "";
+  if (url.startsWith("http://") || url.startsWith("https://")) {
+    try {
+      const parsed = new URL(url);
+      return (parsed.pathname || "/") + parsed.search;
+    } catch {
+      return url;
+    }
+  }
+  if (url.startsWith("?")) return `/${url}`;
+  if (url.startsWith("/")) return url;
+  return `/${url}`;
+}
+
+export function computeSelfSigningHash(
+  timestamp: string,
+  method: string,
+  url: string,
+  body?: string
+): Hex {
+  const canonicalUrl = canonicalizeSelfUrl(url);
+  const bodyHash = keccak256(toBytes(body ?? ""));
+  return keccak256(toBytes(timestamp + method.toUpperCase() + canonicalUrl + bodyHash));
+}
+
+async function verifySelfSignatureWithViem(params: {
+  signature: string;
+  timestamp: string;
+  method: string;
+  pathWithQuery: string;
+  rawBody: string;
+}): Promise<VerificationResult> {
+  const net = getActiveNetwork();
+  const tsMs = Number(params.timestamp);
+  if (!Number.isFinite(tsMs) || Math.abs(Date.now() - tsMs) > 120_000) {
+    return {
+      valid: false,
+      agentAddress: "",
+      agentKey: "",
+      agentId: 0n,
+      agentCount: 0,
+      nullifier: 0n,
+      error: "Self request timestamp expired or invalid (>120s)",
+    } as unknown as VerificationResult;
+  }
+
+  let agentAddress: Address;
+  try {
+    const msgHash = computeSelfSigningHash(
+      params.timestamp,
+      params.method,
+      params.pathWithQuery,
+      params.rawBody
+    );
+    agentAddress = await recoverMessageAddress({
+      message: { raw: msgHash },
+      signature: params.signature as Hex,
+    });
+  } catch {
+    return {
+      valid: false,
+      agentAddress: "",
+      agentKey: "",
+      agentId: 0n,
+      agentCount: 0,
+      nullifier: 0n,
+      error: "Invalid Self EIP-191 signature",
+    } as unknown as VerificationResult;
+  }
+
+  const pc = createPublicClient({ chain: net.viemChain, transport: http(net.rpcUrl) });
+  const agentKey = pad(agentAddress, { size: 32 });
+
+  const [isVerified, agentId] = await Promise.all([
+    pc.readContract({
+      address: net.selfRegistry,
+      abi: SELF_REGISTRY_ABI,
+      functionName: "isVerifiedAgent",
+      args: [agentKey],
+    }),
+    pc.readContract({
+      address: net.selfRegistry,
+      abi: SELF_REGISTRY_ABI,
+      functionName: "getAgentId",
+      args: [agentKey],
+    }),
+  ]);
+
+  if (!isVerified || agentId === 0n) {
+    return {
+      valid: false,
+      agentAddress,
+      agentKey,
+      agentId,
+      agentCount: 0,
+      nullifier: 0n,
+      error: "Agent is not registered with a human proof on Celo SelfAgentRegistry",
+    } as unknown as VerificationResult;
+  }
+
+  const [hasProof, isFresh, nullifier] = await Promise.all([
+    pc.readContract({
+      address: net.selfRegistry,
+      abi: SELF_REGISTRY_ABI,
+      functionName: "hasHumanProof",
+      args: [agentId],
+    }),
+    pc.readContract({
+      address: net.selfRegistry,
+      abi: SELF_REGISTRY_ABI,
+      functionName: "isProofFresh",
+      args: [agentId],
+    }),
+    pc.readContract({
+      address: net.selfRegistry,
+      abi: SELF_REGISTRY_ABI,
+      functionName: "getHumanNullifier",
+      args: [agentId],
+    }),
+  ]);
+
+  const agentCount = Number(
+    await pc.readContract({
+      address: net.selfRegistry,
+      abi: SELF_REGISTRY_ABI,
+      functionName: "getAgentCountForHuman",
+      args: [nullifier],
+    })
+  );
+
+  if (!hasProof || !isFresh) {
+    return {
+      valid: false,
+      agentAddress,
+      agentKey,
+      agentId,
+      agentCount,
+      nullifier,
+      error: "Self Agent ID proof is missing or expired on-chain",
+    } as unknown as VerificationResult;
+  }
+
+  if (agentCount > 3) {
+    return {
+      valid: false,
+      agentAddress,
+      agentKey,
+      agentId,
+      agentCount,
+      nullifier,
+      error: `Sybil limit exceeded (${agentCount} agents > 3 max per human)`,
+    } as unknown as VerificationResult;
+  }
+
+  return {
+    valid: true,
+    agentAddress,
+    agentKey,
+    agentId,
+    agentCount,
+    nullifier,
+  } as unknown as VerificationResult;
 }
 
 export type GateVerdictCode =
@@ -86,14 +272,24 @@ export async function verifySelfSignature(params: {
   const { signature, timestamp } = extractSelfHeaders(params.headers);
   if (!signature || !timestamp) return null;
 
-  const verifier = await getSelfVerifier();
-  return verifier.verify({
-    signature,
-    timestamp,
-    method: params.method,
-    url: params.pathWithQuery,
-    body: params.rawBody,
-  });
+  try {
+    const verifier = await getSelfVerifier();
+    return await verifier.verify({
+      signature,
+      timestamp,
+      method: params.method,
+      url: params.pathWithQuery,
+      body: params.rawBody,
+    });
+  } catch {
+    return verifySelfSignatureWithViem({
+      signature,
+      timestamp,
+      method: params.method,
+      pathWithQuery: params.pathWithQuery,
+      rawBody: params.rawBody,
+    });
+  }
 }
 
 /**
@@ -249,15 +445,32 @@ export async function evaluateAccessGate(params: {
 export async function createSelfAgentInstance(privateKey?: string): Promise<SelfAgent> {
   loadLocalEnv();
   const net = getActiveNetwork();
-  const pk = privateKey || process.env.AGENT_VERIFIED_PRIVATE_KEY;
+  const pk = (privateKey || process.env.AGENT_VERIFIED_PRIVATE_KEY) as Hex | undefined;
   if (!pk) throw new Error("Missing AGENT_VERIFIED_PRIVATE_KEY in environment.");
-  const { SelfAgent: SelfAgentCtor } = await loadSelfSdk();
-  return new SelfAgentCtor({
-    privateKey: pk,
-    network: net.selfNetwork,
-    registryAddress: net.selfRegistry,
-    rpcUrl: net.rpcUrl,
-  });
+  try {
+    const { SelfAgent: SelfAgentCtor } = await loadSelfSdk();
+    return new SelfAgentCtor({
+      privateKey: pk,
+      network: net.selfNetwork,
+      registryAddress: net.selfRegistry,
+      rpcUrl: net.rpcUrl,
+    });
+  } catch {
+    const account = privateKeyToAccount(pk);
+    return {
+      address: account.address,
+      signRequest: async (method: string, url: string, body?: string) => {
+        const timestamp = Date.now().toString();
+        const msgHash = computeSelfSigningHash(timestamp, method, url, body);
+        const signature = await account.signMessage({ message: { raw: msgHash } });
+        return {
+          "x-self-agent-address": account.address,
+          "x-self-agent-signature": signature,
+          "x-self-agent-timestamp": timestamp,
+        };
+      },
+    } as unknown as SelfAgent;
+  }
 }
 
 /**

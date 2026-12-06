@@ -3,6 +3,7 @@ import { decodePaymentResponseHeader, wrapFetchWithPayment, x402Client } from "@
 import { registerExactEvmScheme } from "@x402/evm/exact/client";
 import { privateKeyToAccount } from "viem/accounts";
 import { getActiveNetwork } from "../config/networks";
+import { computeSelfSigningHash } from "./self-gate";
 
 /**
  * Wraps fetch with BOTH SelfAgent EIP-191 request signing AND @x402/fetch
@@ -16,18 +17,20 @@ export function createSelfX402Fetch(privateKey: `0x${string}`): {
 } {
   const net = getActiveNetwork();
   const account = privateKeyToAccount(privateKey);
-  let selfAgentPromise: Promise<SelfAgent> | null = null;
+  let selfAgentPromise: Promise<SelfAgent | null> | null = null;
   const getSelfAgent = () => {
     if (!selfAgentPromise) {
-      selfAgentPromise = import("@selfxyz/agent-sdk").then(
-        ({ SelfAgent: SelfAgentCtor }) =>
-          new SelfAgentCtor({
-            privateKey,
-            network: net.selfNetwork,
-            registryAddress: net.selfRegistry,
-            rpcUrl: net.rpcUrl,
-          })
-      );
+      selfAgentPromise = import("@selfxyz/agent-sdk")
+        .then(
+          ({ SelfAgent: SelfAgentCtor }) =>
+            new SelfAgentCtor({
+              privateKey,
+              network: net.selfNetwork,
+              registryAddress: net.selfRegistry,
+              rpcUrl: net.rpcUrl,
+            })
+        )
+        .catch(() => null);
     }
     return selfAgentPromise;
   };
@@ -49,7 +52,19 @@ export function createSelfX402Fetch(privateKey: `0x${string}`): {
           ? await input.clone().text()
           : undefined;
     const selfAgent = await getSelfAgent();
-    const selfHeaders = await selfAgent.signRequest(method, urlStr, rawBody);
+    let selfHeaders: Record<string, string>;
+    if (selfAgent) {
+      selfHeaders = await selfAgent.signRequest(method, urlStr, rawBody);
+    } else {
+      const timestamp = Date.now().toString();
+      const msgHash = computeSelfSigningHash(timestamp, method, urlStr, rawBody);
+      const signature = await account.signMessage({ message: { raw: msgHash } });
+      selfHeaders = {
+        "x-self-agent-address": account.address,
+        "x-self-agent-signature": signature,
+        "x-self-agent-timestamp": timestamp,
+      };
+    }
 
     // Preserve headers from Request instances (e.g. PAYMENT-SIGNATURE set by @x402/fetch)
     const mergedHeaders = new Headers(input instanceof Request ? input.headers : undefined);

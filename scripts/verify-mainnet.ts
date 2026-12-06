@@ -27,6 +27,8 @@ interface ProofLedger {
     agentId?: string;
     registryAddress?: string;
     txHash?: string;
+    selfAgentId?: string | null;
+    siblingSelfAgentId?: string | null;
   };
   selfAgentId?: {
     mainnetAgentId?: string;
@@ -120,10 +122,16 @@ async function main() {
   }
 
   // 3. Verify Self Agent ID Registration on Celo Mainnet (Chain 42220)
-  const selfIds = [
-    ledger.selfAgentId?.mainnetAgentId,
-    ledger.selfAgentId?.siblingAgentId,
-  ].filter((v): v is string => Boolean(v && /^\d+$/.test(v)));
+  const selfIds = Array.from(
+    new Set(
+      [
+        ledger.selfAgentId?.mainnetAgentId,
+        ledger.selfAgentId?.siblingAgentId,
+        ledger.erc8004?.selfAgentId,
+        ledger.erc8004?.siblingSelfAgentId,
+      ].filter((v): v is string => Boolean(v && /^\d+$/.test(v)))
+    )
+  );
 
   if (selfIds.length > 0) {
     console.log("\nChecking Self Agent ID Registry (chain 42220)...");
