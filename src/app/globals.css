@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Syne";
+  --font-body: "DM Sans";
+  --font-mono: "JetBrains Mono";
+  --font-deva: "Noto Sans Devanagari";
+
+  --bg-obsidian: #07090b;
+  --bg-surface: #0d1216;
+  --bg-elevated: #121920;
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --border-bright: rgba(16, 185, 129, 0.35);
+
+  --text-primary: #f4f7f6;
+  --text-secondary: #98a6a2;
+  --text-muted: #667571;
+
+  --mint: #10b981;
+  --mint-bright: #34d399;
+  --mint-glow: rgba(16, 185, 129, 0.16);
+  --gold: #d4a853;
+  --gold-soft: rgba(212, 168, 83, 0.14);
+  --crimson: #f43f5e;
+  --crimson-soft: rgba(244, 63, 94, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-deva {
+  font-family: var(--font-deva), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Subtle architectural grid overlay */
+.obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* React Bits: ShinyText shimmer */
+@keyframes rb-shine {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+.rb-shiny-text {
+  background: linear-gradient(
+    115deg,
+    rgba(244, 247, 246, 0.62) 0%,
+    rgba(244, 247, 246, 0.62) 38%,
+    #ffffff 50%,
+    #6ee7b7 56%,
+    rgba(244, 247, 246, 0.62) 66%,
+    rgba(244, 247, 246, 0.62) 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rb-shine 4.8s linear infinite;
+}
+
+/* React Bits: StarBorder orbital border sweep */
+@keyframes rb-star-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0.2;
+  }
+}
+
+@keyframes rb-star-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0.2;
+  }
+}
+
+.rb-star-top {
+  animation: rb-star-top 4.5s linear infinite alternate;
+}
+
+.rb-star-bottom {
+  animation: rb-star-bottom 4.5s linear infinite alternate;
+}
+
+/* Live emerald beacon */
+@keyframes beacon-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.7);
+    opacity: 0.35;
+  }
+}
+
+.beacon-ring {
+  animation: beacon-pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Glass surface panel */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(18, 25, 32, 0.78) 0%, rgba(11, 15, 19, 0.86) 100%);
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Continuous corridor marquee */
+@keyframes rb-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.rb-marquee-track {
+  animation: rb-marquee 30s linear infinite;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.45);
+}

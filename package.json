@@ -1,0 +1,54 @@
+{
+  "name": "celo-agent-commerce",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "setup:wallets": "tsx scripts/init-wallets.ts",
+    "verify:claims": "tsx scripts/verify-claims.ts",
+    "verify:mainnet": "tsx scripts/verify-mainnet.ts",
+    "test:sepolia": "tsx scripts/test-live-sepolia.ts",
+    "demo:vault": "tsx scripts/run-vault-demo.ts",
+    "demo:altana": "tsx scripts/run-altana-demo.ts",
+    "mcp": "tsx src/mcp/server.ts"
+  },
+  "dependencies": {
+    "@agentvault/playwright": "https://app.agentvault.io/sdk/agentvault-playwright.tgz",
+    "@altananetwork/sdk": "latest",
+    "@celo/attribution-tags": "latest",
+    "@modelcontextprotocol/sdk": "latest",
+    "@neondatabase/serverless": "latest",
+    "@selfxyz/agent-sdk": "latest",
+    "@x402/core": "latest",
+    "@x402/evm": "latest",
+    "@x402/fetch": "latest",
+    "@x402/hono": "latest",
+    "framer-motion": "latest",
+    "hono": "latest",
+    "next": "^16.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "viem": "^2.29.0",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "cross-spawn": ">=7.1.2",
+    "ws": ">=8.23.1",
+    "postcss": "$postcss"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "postcss": "^8.5.23",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

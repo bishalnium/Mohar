@@ -1,0 +1,103 @@
+1
+00:00:00,450 --> 00:00:06,457
+Why can't an indie merchant offer a 70% regional discount online?
+
+2
+00:00:06,457 --> 00:00:12,280
+Bot farms spin up 1,000 wallets and drain the promo in seconds.
+
+3
+00:00:13,283 --> 00:00:17,223
+How can an AI shopping assistant sign in and check out for you
+
+4
+00:00:17,223 --> 00:00:21,099
+without ever seeing your real password or credit card number?
+
+5
+00:00:22,117 --> 00:00:27,976
+Why do buyers and local studios still lose 5% to legacy FX fees
+
+6
+00:00:27,976 --> 00:00:32,255
+when local stablecoins already settle on Celo?
+
+7
+00:00:33,517 --> 00:00:37,386
+Global agentic commerce breaks on both sides of checkout.
+
+8
+00:00:37,386 --> 00:00:41,866
+Merchants lose regional margins to sybil bots and 5% card FX fees.
+
+9
+00:00:41,866 --> 00:00:45,938
+Buyers risk leaking raw cards, passwords, and uncapped keys.
+
+10
+00:00:45,938 --> 00:00:50,215
+Result: merchants block AI buyers and regional commerce stalls.
+
+11
+00:00:51,517 --> 00:00:57,096
+Meet Mohar (मुहर) — verified human commerce on Celo.
+
+12
+00:00:57,096 --> 00:01:02,891
+One unified Web Platform + Native 120 FPS Android App.
+
+13
+00:01:02,891 --> 00:01:10,080
+1-per-human Self ZK seals, zero-secret checkout & 2 bps FX rebates.
+
+14
+00:01:11,383 --> 00:01:20,839
+Sellers list real products on Web; buyers transact across Web & Android.
+
+15
+00:01:20,839 --> 00:01:29,637
+Groq gpt-oss-20b + 5 live rules verify human proof, host, cap & FX.
+
+16
+00:01:29,637 --> 00:01:38,699
+Safe orders <= $5 execute via Agent Vault blackout + MOHAR-* license.
+
+17
+00:01:38,699 --> 00:01:47,891
+Over-cap or risky orders pause (HTTP 202) for Android Fingerprint 2FA.
+
+18
+00:01:49,250 --> 00:02:00,468
+Track 1 · Self Agent ID: 1-per-human ZK proof verified before x402 ($0.002 vs $0.050).
+
+19
+00:02:00,468 --> 00:02:10,382
+Track 2 · Agent Vault: inert av_* tokens with blackout redaction & DOM lock.
+
+20
+00:02:10,382 --> 00:02:20,687
+Track 3 · Altana + Android: $5/day smart wallet, 1-tx revoke & BiometricPrompt.
+
+21
+00:02:20,687 --> 00:02:30,731
+Track 4 · Textile FX v2: 2 bps rebates (wBRL/wARS/IDRX/cNGN) + ERC-8021 tags.
+
+22
+00:02:32,083 --> 00:02:42,526
+Layer 1: Full Next.js 16 Web App + Native 120 FPS Kotlin Android App.
+
+23
+00:02:42,526 --> 00:02:52,968
+Layer 2: Hono API, Self Gate, Agent Vault, Groq AI, Textile FX & MCP.
+
+24
+00:02:52,968 --> 00:03:02,351
+Layer 3: Celo x402, Altana KeyStore, Self Registry & ERC-8021.
+
+25
+00:03:02,351 --> 00:03:13,096
+Verified: 14 offline Node tests + 2 Android JUnit tests · 0 prod vulns.
+
+26
+00:03:14,150 --> 00:03:21,197
+Now let's see Mohar Web & Native Android running live on Celo.

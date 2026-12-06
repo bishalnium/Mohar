@@ -1,0 +1,163 @@
+{
+  "receipts": [
+    {
+      "id": "rcpt_1795869235461_ok496",
+      "createdAt": "2026-11-28T12:33:55.461Z",
+      "network": "sepolia",
+      "track": "self_agent_id",
+      "action": "Live x402 unverified-bot surge tier ($0.050 USDC)",
+      "actorType": "builder_self_test",
+      "actorLabel": "0xBBB26E15Db69Af453B058fce3D61b718417DD8b2",
+      "statusCode": 200,
+      "amountUsd": "0.050",
+      "asset": "USDC",
+      "txHash": "0xdbffcea42c33c78c684560adbd3842487fd5fe7a812106d791d280c022d7c401",
+      "explorerUrl": "https://celo-sepolia.blockscout.com/tx/0xdbffcea42c33c78c684560adbd3842487fd5fe7a812106d791d280c022d7c401",
+      "attributionTag": "celo_a6158fa5c21b",
+      "note": "25x anti-sybil surcharge settled via https://api.x402.sepolia.celo.org"
+    },
+    {
+      "id": "rcpt_1795869232264_qs4zg",
+      "createdAt": "2026-11-28T12:33:52.264Z",
+      "network": "sepolia",
+      "track": "self_agent_id",
+      "action": "Live x402 verified-tier deal audit ($0.002 USDC)",
+      "actorType": "builder_self_test",
+      "actorLabel": "0x2372bC99136BC7501dD1b6Ce409d8E42b821b3ff",
+      "statusCode": 200,
+      "amountUsd": "0.002",
+      "asset": "USDC",
+      "txHash": "0x2d43b6a1ea9fb2ed35e7e975b0db9cc68b139d0506bec90eb8b46c5820f4ff58",
+      "explorerUrl": "https://celo-sepolia.blockscout.com/tx/0x2d43b6a1ea9fb2ed35e7e975b0db9cc68b139d0506bec90eb8b46c5820f4ff58",
+      "attributionTag": "celo_a6158fa5c21b",
+      "note": "Settled via https://api.x402.sepolia.celo.org"
+    },
+    {
+      "id": "rcpt_1795868502322_c69c5",
+      "createdAt": "2026-11-28T12:21:42.322Z",
+      "network": "sepolia",
+      "track": "altana",
+      "action": "Altana 1-tx emergency revokeSession",
+      "actorType": "builder_self_test",
+      "actorLabel": "0xD4f1F304E5D1aD2ef253e09435881040dc6e77d1",
+      "statusCode": 200,
+      "amountUsd": "0.00",
+      "asset": "KEYSTORE",
+      "txHash": "0x0e3a2f6da39649a00271e667821bb2038f2793c7aa29384f7d7520bc486147e4",
+      "explorerUrl": "https://celo-sepolia.blockscout.com/tx/0x0e3a2f6da39649a00271e667821bb2038f2793c7aa29384f7d7520bc486147e4",
+      "attributionTag": "celo_a6158fa5c21b",
+      "note": "accountHasKey after revoke: false"
+    },
+    {
+      "id": "rcpt_1795868502321_m9m16",
+      "createdAt": "2026-11-28T12:21:42.321Z",
+      "network": "sepolia",
+      "track": "altana",
+      "action": "Altana session-key execution (0.05 USDC in-policy transfer)",
+      "actorType": "builder_self_test",
+      "actorLabel": "0xD4f1F304E5D1aD2ef253e09435881040dc6e77d1",
+      "statusCode": 200,
+      "amountUsd": "0.05",
+      "asset": "USDC",
+      "txHash": "0x0b4ee0391774b23926985d2ace88a5823044b2dd2da9be53ca81645257912823",
+      "explorerUrl": "https://celo-sepolia.blockscout.com/tx/0x0b4ee0391774b23926985d2ace88a5823044b2dd2da9be53ca81645257912823",
+      "attributionTag": "celo_a6158fa5c21b",
+      "note": "Decoded tags: altana, mohar, celo_a6158fa5c21b; Negative policy error: spend_limit_exceeded"
+    },
+    {
+      "id": "rcpt_1795868426962_0gt7c",
+      "createdAt": "2026-11-28T12:20:26.962Z",
+      "network": "mainnet",
+      "track": "agent_vault",
+      "action": "Agent Vault proxied login fill (news.ycombinator.com)",
+      "actorType": "builder_self_test",
+      "actorLabel": "Mohar Vault Buyer",
+      "statusCode": 200,
+      "amountUsd": "0.00",
+      "asset": "AV_LOGIN",
+      "note": "Redaction=blackout, post-fill snapshot=sensitive_data_blocked"
+    }
+  ],
+  "humanQuotas": {
+    "test_nullifier_1795868401341": {
+      "date": "2026-11-28",
+      "used": 3
+    },
+    "test_nullifier_1795868725748": {
+      "date": "2026-11-28",
+      "used": 3
+    }
+  },
+  "rebateClaims": {},
+  "botRateLimits": {
+    "anonymous_bot": {
+      "windowStartMs": 1795868725747,
+      "count": 1
+    },
+    "bot_1795868401343": {
+      "windowStartMs": 1795868401343,
+      "count": 2
+    },
+    "bot_1795868725751": {
+      "windowStartMs": 1795868725751,
+      "count": 2
+    }
+  },
+  "vaultProof": {
+    "lastCheckedAt": "2026-11-28T12:20:26.961Z",
+    "loginSite": "news.ycombinator.com",
+    "loginTokenLabel": "ycombinator",
+    "mockTokensCount": 2,
+    "walletHandle": "av_wallet_rm…m29b",
+    "redactionMode": "blackout",
+    "snapshotBlockedReason": "sensitive_data_blocked",
+    "limitBreachDemo": {
+      "triggered": false,
+      "errorCode": "limit_reached",
+      "capUsd": "0.03",
+      "attemptedUsd": "0.05",
+      "note": "Awaiting live Agent Vault run"
+    },
+    "usebuyReceipts": [
+      {
+        "endpoint": "gateway.usebuy.ai/v1/social/x/posts/search",
+        "costUsd": "0.05",
+        "status": "unpaid",
+        "timestamp": "2026-11-28T12:20:29.667Z"
+      }
+    ]
+  },
+  "altanaProof": {
+    "lastCheckedAt": "2026-11-28T12:21:42.320Z",
+    "network": "sepolia",
+    "smartWalletAddress": "0xD4f1F304E5D1aD2ef253e09435881040dc6e77d1",
+    "explorerUrl": "https://testnet.altana.network/account/0xD4f1F304E5D1aD2ef253e09435881040dc6e77d1",
+    "sessionKeyAddress": "0x0418f9c3703df69333fad5d228d528272b21acb2222de75835370d05989d2759a62792dd32ebea8b00ceedd44dcc3b70f43875ca04b2c3411a6fe00b935a5c1611",
+    "dailySpendCapUsd": "5.00",
+    "allowlistedTargets": [
+      "USDC.transfer(address,uint256)"
+    ],
+    "grantTxHash": "0x572adfc0cc48501d7a410e1640bd59b6ed2957555593cee495a3ff6b066570a6",
+    "inPolicyTxHash": "0x0b4ee0391774b23926985d2ace88a5823044b2dd2da9be53ca81645257912823",
+    "negativePolicyTest": {
+      "tested": true,
+      "errorCode": "spend_limit_exceeded",
+      "detail": "This session key's spending limit does not cover this in USDC. Grant a new session key with a higher limit, as limits cannot be raised."
+    },
+    "revokeDemo": {
+      "disposableGrantTxHash": "0x161e52d80610f8d00ff2c308d2fc27ec1f7c19c4dfbf05c1d3e582e62fef0c9f",
+      "revokeTxHash": "0x0e3a2f6da39649a00271e667821bb2038f2793c7aa29384f7d7520bc486147e4",
+      "keyValidAfterRevoke": false
+    }
+  },
+  "erc8004": {
+    "agentId": null,
+    "registrationTxHash": null,
+    "selfAgentId": null,
+    "siblingSelfAgentId": null,
+    "externalRatingsCount": 0
+  },
+  "merchantListings": [],
+  "entitlements": [],
+  "pendingApprovals": []
+}
