@@ -300,12 +300,20 @@
     "test_nullifier_1796590961161": {
       "date": "2026-12-06",
       "used": 3
+    },
+    "test_nullifier_1796594492237": {
+      "date": "2026-12-06",
+      "used": 3
+    },
+    "test_nullifier_1796596241163": {
+      "date": "2026-12-06",
+      "used": 3
     }
   },
   "rebateClaims": {},
   "botRateLimits": {
     "anonymous_bot": {
-      "windowStartMs": 1796590961160,
+      "windowStartMs": 1796596241158,
       "count": 1
     },
     "bot_1795868401343": {
@@ -399,6 +407,14 @@
     "bot_1796590961163": {
       "windowStartMs": 1796590961163,
       "count": 2
+    },
+    "bot_1796594492240": {
+      "windowStartMs": 1796594492240,
+      "count": 2
+    },
+    "bot_1796596241170": {
+      "windowStartMs": 1796596241170,
+      "count": 2
     }
   },
   "vaultProof": {
@@ -410,20 +426,13 @@
     "redactionMode": "blackout",
     "snapshotBlockedReason": "sensitive_data_blocked",
     "limitBreachDemo": {
-      "triggered": false,
-      "errorCode": "limit_reached",
-      "capUsd": "0.03",
-      "attemptedUsd": "0.05",
-      "note": "Awaiting live Agent Vault run"
+      "triggered": true,
+      "errorCode": "price_over_max",
+      "capUsd": "0.001",
+      "attemptedUsd": "0.005",
+      "note": "payRequest: The route costs more than maxAmount. Raise maxAmount if the user agrees; nothing was paid. (paymentId=pay:jn72xpvte1vcctcja7wqag6d1n8k2t42:mohar_8004_10307_1796597910187)"
     },
-    "usebuyReceipts": [
-      {
-        "endpoint": "gateway.usebuy.ai/v1/social/x/posts/search",
-        "costUsd": "0.05",
-        "status": "unpaid",
-        "timestamp": "2026-11-28T12:20:29.667Z"
-      }
-    ]
+    "usebuyReceipts": []
   },
   "altanaProof": {
     "lastCheckedAt": "2026-11-28T12:21:42.320Z",
@@ -623,6 +632,22 @@
       "visits": 2,
       "walkthroughCompleted": true,
       "walkthroughCompletedAt": "2026-12-06T21:02:45.342Z"
+    },
+    "0x111111111111111111111111111101a24d6066ed": {
+      "address": "0x111111111111111111111111111101a24d6066ed",
+      "firstSeenAt": "2026-12-06T22:01:33.165Z",
+      "lastSeenAt": "2026-12-06T22:01:33.167Z",
+      "visits": 2,
+      "walkthroughCompleted": true,
+      "walkthroughCompletedAt": "2026-12-06T22:01:33.166Z"
+    },
+    "0x111111111111111111111111111101a24d7b1870": {
+      "address": "0x111111111111111111111111111101a24d7b1870",
+      "firstSeenAt": "2026-12-06T22:30:42.545Z",
+      "lastSeenAt": "2026-12-06T22:30:42.547Z",
+      "visits": 2,
+      "walkthroughCompleted": true,
+      "walkthroughCompletedAt": "2026-12-06T22:30:42.546Z"
     }
   },
   "merchantListings": [],

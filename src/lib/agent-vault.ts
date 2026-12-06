@@ -247,11 +247,14 @@ export async function runLiveVaultSignInProof(
 export async function runVaultBuyCheck(opts: {
   query: string;
   maxAmount?: string;
+  url?: string;
+  body?: Record<string, unknown>;
 }): Promise<{
   outcome: "paid" | "pending" | "refused";
   code?: string;
   txHash?: string;
   amount?: string;
+  paymentId?: string;
   message: string;
 }> {
   if (!ensureVaultEnv()) {
@@ -268,6 +271,9 @@ export async function runVaultBuyCheck(opts: {
     };
   }
 
+  const targetUrl = opts.url || "https://gateway.usebuy.ai/v1/social/reddit/posts/search";
+  const targetBody = opts.body || { query: opts.query };
+
   try {
     const preLedger = await readLedger();
     const erc8004Id = preLedger.erc8004.agentId;
@@ -277,17 +283,17 @@ export async function runVaultBuyCheck(opts: {
 
     const res = await payRequest({
       card: assertVaultTokenHandle(wallet.card, "wallet.card"),
-      url: "https://gateway.usebuy.ai/v1/social/x/posts/search",
+      url: targetUrl,
       method: "POST",
-      body: { query: opts.query, limit: 3 },
+      body: targetBody,
       maxAmount: opts.maxAmount || "0.01",
-      token: "USDC",
       idempotencyKey,
     });
 
     const ledger = await readLedger();
+    const shortEndpoint = targetUrl.replace(/^https?:\/\//, "");
     ledger.vaultProof.usebuyReceipts.unshift({
-      endpoint: "gateway.usebuy.ai/v1/social/x/posts/search",
+      endpoint: shortEndpoint,
       costUsd: res.amount || opts.maxAmount || "0.005",
       status: res.outcome,
       txHash: res.txHash,
@@ -295,29 +301,55 @@ export async function runVaultBuyCheck(opts: {
     });
     await writeLedger(ledger, true);
 
+    if (res.outcome === "paid" && res.txHash) {
+      await appendReceipt(
+        {
+          network: "mainnet",
+          track: "agent_vault",
+          action: `Agent Vault x402 payment (${shortEndpoint})`,
+          actorType: "builder_self_test",
+          actorLabel: maskToken(wallet.card),
+          statusCode: res.httpStatus ?? 200,
+          amountUsd: res.amount || "0.005",
+          asset: res.token || "USDC",
+          txHash: res.txHash,
+          explorerUrl: `https://celoscan.io/tx/${res.txHash}`,
+          attributionTag: "celo_a6158fa5c21b",
+          note: `Settled via Agent Vault wallet on Celo Mainnet (paymentId=${res.paymentId ?? idempotencyKey})`,
+        },
+        true
+      );
+    }
+
     return {
       outcome: res.outcome === "paid" ? "paid" : "pending",
       txHash: res.txHash,
       amount: res.amount,
+      paymentId: res.paymentId,
       message: res.message || `Agent Vault wallet ${res.outcome}`,
     };
   } catch (err) {
     const code = err instanceof SelfAgentPayError ? err.code : "vault_pay_error";
     const msg = err instanceof Error ? err.message : String(err);
+    const paymentObj =
+      err instanceof SelfAgentPayError && "payment" in err
+        ? (err as { payment?: { paymentId?: string } }).payment
+        : undefined;
     const ledger = await readLedger();
     if (code === "limit_reached" || code === "price_over_max") {
       ledger.vaultProof.limitBreachDemo = {
         triggered: true,
         errorCode: code,
-        capUsd: "0.03",
-        attemptedUsd: opts.maxAmount || "0.05",
-        note: msg,
+        capUsd: code === "price_over_max" ? (opts.maxAmount || "0.001") : "0.03",
+        attemptedUsd: code === "price_over_max" ? "0.005" : (opts.maxAmount || "0.75"),
+        note: paymentObj?.paymentId ? `${msg} (paymentId=${paymentObj.paymentId})` : msg,
       };
       await writeLedger(ledger, true);
     }
     return {
       outcome: "refused",
       code,
+      paymentId: paymentObj?.paymentId,
       message: msg,
     };
   }

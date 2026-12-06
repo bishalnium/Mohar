@@ -406,7 +406,7 @@ export async function evaluateAccessGate(params: {
   }
 
   const nullifierStr = verification.nullifier.toString();
-  const nullifierPrefix = `${nullifierStr.slice(0, 8)}…${nullifierStr.slice(-4)}`;
+  const nullifierPrefix = `${nullifierStr.slice(0, 8)}...${nullifierStr.slice(-4)}`;
   const quota = await consumeHumanFreeQuota(nullifierStr, 3);
 
   if (!quota.allowed) {
@@ -445,8 +445,12 @@ export async function evaluateAccessGate(params: {
 export async function createSelfAgentInstance(privateKey?: string): Promise<SelfAgent> {
   loadLocalEnv();
   const net = getActiveNetwork();
-  const pk = (privateKey || process.env.AGENT_VERIFIED_PRIVATE_KEY) as Hex | undefined;
-  if (!pk) throw new Error("Missing AGENT_VERIFIED_PRIVATE_KEY in environment.");
+  const pk = (
+    privateKey ||
+    process.env.SELF_VERIFIED_AGENT_PRIVATE_KEY ||
+    process.env.AGENT_VERIFIED_PRIVATE_KEY
+  ) as Hex | undefined;
+  if (!pk) throw new Error("Missing SELF_VERIFIED_AGENT_PRIVATE_KEY / AGENT_VERIFIED_PRIVATE_KEY in environment.");
   try {
     const { SelfAgent: SelfAgentCtor } = await loadSelfSdk();
     return new SelfAgentCtor({
@@ -534,7 +538,7 @@ export async function verifyVerifiedTierGate(params: {
   }
 
   const nullifier = verification.nullifier.toString();
-  const nullifierPrefix = `${nullifier.slice(0, 8)}…${nullifier.slice(-4)}`;
+  const nullifierPrefix = `${nullifier.slice(0, 8)}...${nullifier.slice(-4)}`;
 
   if (params.dealId) {
     const alreadyClaimed = await hasRebateClaim(params.dealId, nullifier);

@@ -762,7 +762,10 @@ app.use("/v1/tier/verified", async (c, next) => {
   }
   const cloned = c.req.raw.clone();
   const rawBody = await cloned.text();
-  const parsed = (rawBody ? JSON.parse(rawBody) : {}) as { dealId?: string };
+  const parsed = (rawBody ? JSON.parse(rawBody) : {}) as {
+    dealId?: string;
+    claimRebate?: boolean;
+  };
   const url = new URL(c.req.url);
   const pathWithQuery = `${url.pathname}${url.search}`;
 
@@ -771,16 +774,19 @@ app.use("/v1/tier/verified", async (c, next) => {
     method: c.req.method,
     pathWithQuery,
     rawBody,
-    dealId: parsed.dealId,
+    dealId: parsed.claimRebate === false ? undefined : parsed.dealId,
   });
 
   if (!selfCheck.ok) {
     return jsonError(selfCheck.code, selfCheck.reason, selfCheck.httpStatus);
   }
 
-  // Forward verified Self identity into request header for downstream route handler
-  c.header("X-Mohar-Self-Agent-Id", selfCheck.agentId);
-  c.header("X-Mohar-Human-Nullifier", selfCheck.nullifierPrefix);
+  // Forward verified Self identity into request header (strict ASCII ByteString safe)
+  c.header("X-Mohar-Self-Agent-Id", String(selfCheck.agentId));
+  c.header(
+    "X-Mohar-Human-Nullifier",
+    selfCheck.nullifierPrefix.replace(/[^\x20-\x7E]/g, "...")
+  );
   return next();
 });
 
@@ -791,12 +797,16 @@ app.use("/v1/tier/*", async (c, next) => {
 
 app.post("/v1/tier/verified", async (c) => {
   const rawBody = await c.req.text();
-  const body = (rawBody ? JSON.parse(rawBody) : {}) as { dealId?: string; merchant?: string };
+  const body = (rawBody ? JSON.parse(rawBody) : {}) as {
+    dealId?: string;
+    merchant?: string;
+    claimRebate?: boolean;
+  };
   const allDeals = await getAllMerchantDeals();
   const deal = allDeals.find((d) => d.id === body.dealId) || allDeals[0];
   const quote = await getCorridorQuote(deal.corridorCurrency, deal.rebateUsdt);
 
-  // Record 1-per-human claim if Self nullifier verified on this request
+  // Record 1-per-human claim if Self nullifier verified on this request (unless audit-only)
   const url = new URL(c.req.url);
   const selfCheck = await verifyVerifiedTierGate({
     headers: c.req.raw.headers,
@@ -804,7 +814,7 @@ app.post("/v1/tier/verified", async (c) => {
     pathWithQuery: `${url.pathname}${url.search}`,
     rawBody,
   });
-  if (selfCheck.ok) {
+  if (selfCheck.ok && body.claimRebate !== false) {
     await recordRebateClaim(deal.id, selfCheck.nullifier);
   }
 
@@ -968,9 +978,11 @@ app.post("/demo/gate", async (c) => {
   }
 
   if (scenario === "verified_free") {
-    const verifiedPk = process.env.AGENT_VERIFIED_PRIVATE_KEY as `0x${string}` | undefined;
+    const verifiedPk = (
+      process.env.SELF_VERIFIED_AGENT_PRIVATE_KEY || process.env.AGENT_VERIFIED_PRIVATE_KEY
+    ) as `0x${string}` | undefined;
     if (!verifiedPk) {
-      return jsonError("missing_wallet", "AGENT_VERIFIED_PRIVATE_KEY not configured", 400);
+      return jsonError("missing_wallet", "SELF_VERIFIED_AGENT_PRIVATE_KEY not configured", 400);
     }
     const rawBody = JSON.stringify({ dealId: deal.id });
     const appUrl = getAppUrl();
@@ -1018,18 +1030,23 @@ app.post("/demo/gate", async (c) => {
   }
 
   if (scenario === "sibling_429") {
-    const siblingPk = process.env.AGENT_SIBLING_PRIVATE_KEY as `0x${string}` | undefined;
+    const siblingPk = (
+      process.env.SELF_SIBLING_AGENT_PRIVATE_KEY || process.env.AGENT_SIBLING_PRIVATE_KEY
+    ) as `0x${string}` | undefined;
     if (!siblingPk) {
-      return jsonError("missing_wallet", "AGENT_SIBLING_PRIVATE_KEY not configured", 400);
+      return jsonError("missing_wallet", "SELF_SIBLING_AGENT_PRIVATE_KEY not configured", 400);
     }
-    const rawBody = JSON.stringify({ dealId: deal.id });
+    const sybilDealKey = `${deal.id}:rebate`;
+    const rawBody = JSON.stringify({ dealId: sybilDealKey });
     const appUrl = getAppUrl();
     const siblingAgent = await createSelfAgentInstance(siblingPk);
     const signedHeaders = await siblingAgent.signRequest("POST", `${appUrl}/api/v1/tier/verified`, rawBody);
     const headers = new Headers({ "Content-Type": "application/json", ...signedHeaders });
 
     // First verify primary agent's real Self proof if configured so shared nullifier claim is live
-    const primaryPk = process.env.AGENT_VERIFIED_PRIVATE_KEY as `0x${string}` | undefined;
+    const primaryPk = (
+      process.env.SELF_VERIFIED_AGENT_PRIVATE_KEY || process.env.AGENT_VERIFIED_PRIVATE_KEY
+    ) as `0x${string}` | undefined;
     if (primaryPk) {
       const primaryAgent = await createSelfAgentInstance(primaryPk);
       const pHeaders = new Headers({
@@ -1043,7 +1060,7 @@ app.post("/demo/gate", async (c) => {
         rawBody,
       });
       if (pCheck.ok) {
-        await recordRebateClaim(deal.id, pCheck.nullifier);
+        await recordRebateClaim(sybilDealKey, pCheck.nullifier);
       }
     }
 
@@ -1052,7 +1069,7 @@ app.post("/demo/gate", async (c) => {
       method: "POST",
       pathWithQuery: "/api/v1/tier/verified",
       rawBody,
-      dealId: deal.id,
+      dealId: sybilDealKey,
     });
 
     const siblingAddr = privateKeyToAccount(siblingPk).address;
@@ -1092,16 +1109,18 @@ app.post("/demo/gate", async (c) => {
   }
 
   // Live on-chain x402 settlement via Celo Sepolia / Mainnet native facilitator
-  const pk = process.env.AGENT_VERIFIED_PRIVATE_KEY as `0x${string}` | undefined;
+  const pk = (
+    process.env.SELF_VERIFIED_AGENT_PRIVATE_KEY || process.env.AGENT_VERIFIED_PRIVATE_KEY
+  ) as `0x${string}` | undefined;
   if (!pk) {
-    return jsonError("missing_wallet", "AGENT_VERIFIED_PRIVATE_KEY not configured", 400);
+    return jsonError("missing_wallet", "SELF_VERIFIED_AGENT_PRIVATE_KEY not configured", 400);
   }
   const appUrl = getAppUrl();
   const { fetchWithSelfAndX402, decodeSettlement, address } = createSelfX402Fetch(pk);
   const res = await fetchWithSelfAndX402(`${appUrl}/api/v1/tier/verified`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ dealId: deal.id }),
+    body: JSON.stringify({ dealId: deal.id, claimRebate: false }),
   });
 
   const payload = await res.json().catch(() => ({}));

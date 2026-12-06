@@ -19,10 +19,17 @@ async function main() {
     console.error("Sign-in proof error:", err instanceof Error ? err.message : err);
   }
 
-  console.log("\n3) Probing Agent Vault Wallet payRequest (expecting refusal or payment)...");
+  console.log("\n3) Probing Agent Vault Wallet cap refusal ($0.001 maxAmount vs $0.005 reddit route)...");
+  const capAttempt = await runVaultBuyCheck({
+    query: "celo",
+    maxAmount: "0.001",
+  });
+  console.log("Vault wallet cap breach proof:", JSON.stringify(capAttempt, null, 2));
+
+  console.log("\n4) Probing Agent Vault Wallet live Celo Mainnet payment ($0.01 maxAmount)...");
   const payAttempt = await runVaultBuyCheck({
-    query: "celo x402",
-    maxAmount: "0.05",
+    query: "celo",
+    maxAmount: "0.01",
   });
   console.log("Vault wallet pay attempt:", JSON.stringify(payAttempt, null, 2));
 }
