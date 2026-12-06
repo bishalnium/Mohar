@@ -1,4 +1,4 @@
-import { SelfAgent } from "@selfxyz/agent-sdk";
+import type { SelfAgent } from "@selfxyz/agent-sdk";
 import { decodePaymentResponseHeader, wrapFetchWithPayment, x402Client } from "@x402/fetch";
 import { registerExactEvmScheme } from "@x402/evm/exact/client";
 import { privateKeyToAccount } from "viem/accounts";
@@ -16,12 +16,21 @@ export function createSelfX402Fetch(privateKey: `0x${string}`): {
 } {
   const net = getActiveNetwork();
   const account = privateKeyToAccount(privateKey);
-  const selfAgent = new SelfAgent({
-    privateKey,
-    network: net.selfNetwork,
-    registryAddress: net.selfRegistry,
-    rpcUrl: net.rpcUrl,
-  });
+  let selfAgentPromise: Promise<SelfAgent> | null = null;
+  const getSelfAgent = () => {
+    if (!selfAgentPromise) {
+      selfAgentPromise = import("@selfxyz/agent-sdk").then(
+        ({ SelfAgent: SelfAgentCtor }) =>
+          new SelfAgentCtor({
+            privateKey,
+            network: net.selfNetwork,
+            registryAddress: net.selfRegistry,
+            rpcUrl: net.rpcUrl,
+          })
+      );
+    }
+    return selfAgentPromise;
+  };
 
   const client = new x402Client();
   client.setSpendControls({ maxAmountPerPayment: "$1.00" });
@@ -39,6 +48,7 @@ export function createSelfX402Fetch(privateKey: `0x${string}`): {
         : input instanceof Request && input.body
           ? await input.clone().text()
           : undefined;
+    const selfAgent = await getSelfAgent();
     const selfHeaders = await selfAgent.signRequest(method, urlStr, rawBody);
 
     // Preserve headers from Request instances (e.g. PAYMENT-SIGNATURE set by @x402/fetch)

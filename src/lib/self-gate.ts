@@ -1,7 +1,11 @@
-import { SelfAgent, SelfAgentVerifier, type VerificationResult } from "@selfxyz/agent-sdk";
+import type { SelfAgent, SelfAgentVerifier, VerificationResult } from "@selfxyz/agent-sdk";
 import { loadLocalEnv } from "../config/env";
 import { getActiveNetwork } from "../config/networks";
 import { checkBotRateLimit, consumeHumanFreeQuota, hasRebateClaim } from "./store";
+
+async function loadSelfSdk() {
+  return import("@selfxyz/agent-sdk");
+}
 
 export type GateVerdictCode =
   | "ALLOW_FREE_HUMAN"
@@ -34,11 +38,12 @@ let cachedVerifier: SelfAgentVerifier | null = null;
  * Note: .requireOFAC() is intentionally omitted so Indian e-Aadhaar proofs
  * (where ofac[0] === false) and NFC passports are both accepted cleanly.
  */
-export function getSelfVerifier(): SelfAgentVerifier {
+export async function getSelfVerifier(): Promise<SelfAgentVerifier> {
   const net = getActiveNetwork();
   const key = `${net.selfNetwork}:${net.selfRegistry}:${net.rpcUrl}`;
   if (!cachedVerifier || cachedVerifierKey !== key) {
-    cachedVerifier = SelfAgentVerifier.create()
+    const { SelfAgentVerifier: VerifierCtor } = await loadSelfSdk();
+    cachedVerifier = VerifierCtor.create()
       .network(net.selfNetwork)
       .registry(net.selfRegistry)
       .rpc(net.rpcUrl)
@@ -81,7 +86,7 @@ export async function verifySelfSignature(params: {
   const { signature, timestamp } = extractSelfHeaders(params.headers);
   if (!signature || !timestamp) return null;
 
-  const verifier = getSelfVerifier();
+  const verifier = await getSelfVerifier();
   return verifier.verify({
     signature,
     timestamp,
@@ -246,7 +251,8 @@ export async function createSelfAgentInstance(privateKey?: string): Promise<Self
   const net = getActiveNetwork();
   const pk = privateKey || process.env.AGENT_VERIFIED_PRIVATE_KEY;
   if (!pk) throw new Error("Missing AGENT_VERIFIED_PRIVATE_KEY in environment.");
-  return new SelfAgent({
+  const { SelfAgent: SelfAgentCtor } = await loadSelfSdk();
+  return new SelfAgentCtor({
     privateKey: pk,
     network: net.selfNetwork,
     registryAddress: net.selfRegistry,
