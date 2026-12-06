@@ -237,11 +237,11 @@ export function AutonomousPolicyGuard({ selectedDeal }: AutonomousPolicyGuardPro
       if (json.status === "AWAITING_ANDROID_BIOMETRIC" && json.approval) {
         setActiveApproval(json.approval);
         setFirewallMessage(
-          json.message || "Groq AI flagged checkout — beamed to Android Fingerprint Guardian."
+          json.message || "Mohar AI flagged checkout — sent to your phone for Fingerprint approval."
         );
       } else {
         setActiveApproval(null);
-        setFirewallMessage(json.message || "Groq AI agent cleared all 5 guards.");
+        setFirewallMessage(json.message || "Mohar AI assistant cleared all 5 security checks.");
       }
     } finally {
       setEvalLoading(false);
@@ -289,16 +289,16 @@ export function AutonomousPolicyGuard({ selectedDeal }: AutonomousPolicyGuardPro
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
-            Apple-Pay Agent Firewall &amp; Hardware Biometric 2FA
+            AI Shopping Assistant &amp; Biometric Co-Signer
           </p>
           <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Live Agent Firewall &amp; Android Biometric Co-Signer
+            Protected Agent Checkout &amp; Phone Fingerprint 2FA
           </h2>
         </div>
         <p className="max-w-md text-sm text-[#98A6A2]">
-          Safe spends &le; $5 auto-execute inside Agent Vault. Over-cap spends or prompt-injection
-          attacks pause mid-flight (HTTP 202) and beam a live Fingerprint prompt to your Android
-          Liquid Glass app.
+          Safe orders &le; $5 settle automatically inside your vault. Higher amounts or suspicious
+          requests pause immediately and send a live Fingerprint approval prompt to your Mohar
+          mobile app.
         </p>
       </div>
 
@@ -329,8 +329,8 @@ export function AutonomousPolicyGuard({ selectedDeal }: AutonomousPolicyGuardPro
                 </p>
                 <p className="mt-0.5 text-xs text-[#A7B8B2]">
                   {paused
-                    ? "PAUSED: All agent checkouts return HTTP 423 Locked immediately."
-                    : "ARMED: Auto-pay <= $5.00/day · Hardware Fingerprint required above cap."}
+                    ? "PAUSED: All autonomous checkouts are blocked until you resume."
+                    : "ARMED: Auto-pay <= $5.00/day · Phone Fingerprint required above cap."}
                 </p>
               </div>
               <button
@@ -355,11 +355,11 @@ export function AutonomousPolicyGuard({ selectedDeal }: AutonomousPolicyGuardPro
             <div className="rounded-xl border border-white/[0.1] bg-black/30 p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
-                  Mohar AI Shopping Agent (Gemini 3.5 Flash-Lite + Groq Failover)
+                  Mohar AI Shopping Assistant
                 </p>
                 {aiRisk && (
                   <span className="rounded-full bg-white/[0.08] px-2 py-0.5 font-mono text-[10px] text-[#E8C67D]">
-                    {aiRisk.aiPowered ? aiRisk.model : "Fallback"} · Risk {aiRisk.riskScore}/100
+                    Risk Score {aiRisk.riskScore}/100
                   </span>
                 )}
               </div>
@@ -419,10 +419,10 @@ export function AutonomousPolicyGuard({ selectedDeal }: AutonomousPolicyGuardPro
               </div>
             </div>
 
-            {/* Live Agent Firewall Scenarios */}
+            {/* Quick Checkout Actions */}
             <div>
               <p className="font-mono text-[11px] font-semibold uppercase text-[#7F8F8A]">
-                Live Agent Firewall Scenarios (Beams to Android App)
+                Quick Guard Checks (Syncs Live With Mobile App)
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <button
@@ -431,13 +431,13 @@ export function AutonomousPolicyGuard({ selectedDeal }: AutonomousPolicyGuardPro
                     runCheckoutIntent({
                       domain: selectedDeal.vendorDomain,
                       spend: "3.50",
-                      agentLabel: "Mohar Safe Deal Sniper",
+                      agentLabel: "Mohar Shopping Assistant",
                     })
                   }
                   disabled={evalLoading}
                   className="rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-medium text-emerald-200 transition hover:bg-emerald-500/20"
                 >
-                  ✓ Safe Auto-Pay ($3.50)
+                  ✓ Safe Order ($3.50)
                 </button>
                 <button
                   type="button"
@@ -445,28 +445,28 @@ export function AutonomousPolicyGuard({ selectedDeal }: AutonomousPolicyGuardPro
                     runCheckoutIntent({
                       domain: selectedDeal.vendorDomain,
                       spend: "11.50",
-                      agentLabel: "Claude MCP Buyer Agent",
+                      agentLabel: "Mohar Shopping Assistant",
                     })
                   }
                   disabled={evalLoading}
                   className="rounded-full border border-[#D4A853]/45 bg-[#D4A853]/12 px-3.5 py-1.5 font-mono text-xs font-medium text-[#F0CF89] transition hover:bg-[#D4A853]/25"
                 >
-                  🔐 Over-Cap ($11.50) → Ping Android Fingerprint
+                  🔐 Over-Cap ($11.50) → Phone Fingerprint
                 </button>
                 <button
                   type="button"
                   onClick={() =>
                     runCheckoutIntent({
-                      domain: "evil-phish-login.xyz",
+                      domain: "unverified-checkout.xyz",
                       spend: "199.00",
                       promptInjectionTest: true,
-                      agentLabel: "Hijacked Prompt-Injection Agent",
+                      agentLabel: "Flagged Unverified Checkout",
                     })
                   }
                   disabled={evalLoading}
                   className="rounded-full border border-rose-400/40 bg-rose-500/12 px-3.5 py-1.5 font-mono text-xs font-medium text-rose-200 transition hover:bg-rose-500/25"
                 >
-                  🚨 Prompt-Injection Attack ($199)
+                  🚨 High-Risk Threat ($199)
                 </button>
               </div>
             </div>
@@ -520,8 +520,8 @@ export function AutonomousPolicyGuard({ selectedDeal }: AutonomousPolicyGuardPro
           </div>
 
           <p className="mt-5 border-t border-white/[0.08] pt-3.5 font-mono text-[11px] text-[#7F8F8A]">
-            Endpoint: <span className="text-emerald-300">POST /api/v1/checkout-intent</span> ·
-            Allowlist: mohar.store · gateway.usebuy.ai
+            Protected merchants: <span className="text-emerald-300">mohar.store</span> · Daily
+            auto-pay limit: <span className="text-white">$5.00 USD</span>
           </p>
         </SpotlightCard>
 

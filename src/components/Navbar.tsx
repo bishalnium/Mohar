@@ -17,7 +17,7 @@ interface NavbarProps {
  * Uses optimistic active pill state so clicks feel instantaneous (0ms feedback),
  * locked 3-column grid so the pill never shifts horizontally, and 50% frosted translucency on scroll.
  */
-export function Navbar({ networkLabel, networkKey = "sepolia" }: NavbarProps) {
+export function Navbar({ networkLabel, networkKey = "mainnet" }: NavbarProps) {
   const pathname = usePathname();
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const [isMiniPay, setIsMiniPay] = useState(false);

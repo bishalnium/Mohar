@@ -43,9 +43,22 @@ import { getCorridorLevels, getCorridorQuote } from "@/lib/textile";
 import { getX402PaymentMiddleware } from "@/lib/x402-server";
 
 export const runtime = "nodejs";
-export const maxDuration = 300;
+export const maxDuration = 60;
 
 const app = new Hono().basePath("/api");
+
+app.onError((err, c) => {
+  console.error("[mohar-api]", err);
+  return c.json(
+    {
+      error: {
+        code: "internal_error",
+        message: err instanceof Error ? err.message : "Unexpected server error",
+      },
+    },
+    500
+  );
+});
 
 app.use(
   "*",

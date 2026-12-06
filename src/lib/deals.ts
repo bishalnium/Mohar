@@ -33,7 +33,7 @@ export const MERCHANT_DEALS: MerchantDeal[] = [
     corridorCurrency: "IDRX",
     requiresHumanProof: true,
     maxClaimsPerHuman: 1,
-    vendorDomain: "news.ycombinator.com",
+    vendorDomain: "mohar.store",
   },
   {
     id: "deal-sao-paulo",

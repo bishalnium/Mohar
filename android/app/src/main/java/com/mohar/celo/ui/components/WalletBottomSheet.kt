@@ -51,8 +51,6 @@ import com.mohar.celo.data.CeloBalances
 import com.mohar.celo.ui.theme.MoharColors
 
 private val WALLET_ADDRESS_REGEX = Regex("^0x[a-fA-F0-9]{40}$")
-private const val CELO_SEPOLIA_FAUCET_URL = "https://faucet.celo.org/celo-sepolia"
-private const val CIRCLE_USDC_FAUCET_URL = "https://faucet.circle.com"
 
 private enum class MobileWalletBrand { METAMASK, VALORA, MINIPAY }
 
@@ -128,7 +126,7 @@ fun WalletBottomSheet(
                     color = MoharColors.TextPrimary,
                 )
                 StatusPill(
-                    text = if (connectedAddress != null) "SEPOLIA LIVE" else "MOBILE",
+                    text = if (connectedAddress != null) "MAINNET LIVE" else "CELO MAINNET",
                     tone = "green",
                 )
             }
@@ -153,7 +151,7 @@ fun WalletBottomSheet(
                         text = if (balances != null) {
                             "${balances.usdcFormatted} USDC  ·  ${balances.celoFormatted} CELO"
                         } else {
-                            "Reading live Celo Sepolia balances…"
+                            "Reading Celo Mainnet balances…"
                         },
                         color = MoharColors.MintBright,
                         fontFamily = FontFamily.Monospace,
@@ -177,7 +175,7 @@ fun WalletBottomSheet(
                         shape = RoundedCornerShape(14.dp),
                         border = BorderStroke(1.dp, MoharColors.CardBorder),
                     ) {
-                        Text("Blockscout ↗", color = MoharColors.MintBright, fontSize = 12.sp)
+                        Text("Celoscan ↗", color = MoharColors.MintBright, fontSize = 12.sp)
                     }
                     OutlinedButton(
                         onClick = {
@@ -192,9 +190,6 @@ fun WalletBottomSheet(
                     }
                 }
 
-                // 1-Tap Testnet Faucets right inside mobile wallet sheet
-                FaucetShortcutRow(onOpenUrl = { url, label -> launchDeepLink(url, label) })
-
                 Button(
                     onClick = onDisconnect,
                     modifier = Modifier.fillMaxWidth(),
@@ -208,7 +203,7 @@ fun WalletBottomSheet(
                 }
             } else {
                 Text(
-                    text = "Tap MetaMask, Valora, or MiniPay to connect directly, or paste your 0x address:",
+                    text = "Tap MetaMask, Valora, or MiniPay to connect on Celo Mainnet, or paste your 0x address:",
                     color = MoharColors.TextSecondary,
                     fontSize = 13.sp,
                 )
@@ -241,45 +236,13 @@ fun WalletBottomSheet(
                     )
                 }
 
-                // Instant Funded Celo Sepolia Wallets
                 Text(
-                    text = "INSTANT CELO SEPOLIA WALLETS (LIVE ON-CHAIN)",
-                    color = MoharColors.Gold,
+                    text = "OR PASTE YOUR CELO MAINNET ADDRESS",
+                    color = MoharColors.TextMuted,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
                     fontSize = 10.sp,
                 )
-
-                Button(
-                    onClick = { onConnectAddress("0x2372bC99136BC7501dD1b6Ce409d8E42b821b3ff") },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MoharColors.MintBright,
-                        contentColor = MoharColors.DarkOnMint,
-                    ),
-                ) {
-                    Text(
-                        text = "Mohar Master Agent (0x2372…b3ff)",
-                        fontFamily = FontFamily.Monospace,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 12.sp,
-                    )
-                }
-
-                OutlinedButton(
-                    onClick = { onConnectAddress("0xD4f1F304E5D1aD2ef253e09435881040dc6e77d1") },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, MoharColors.MintBorder),
-                ) {
-                    Text(
-                        text = "Altana Smart Wallet (0xD4f1…77d1)",
-                        color = MoharColors.MintBright,
-                        fontFamily = FontFamily.Monospace,
-                        fontSize = 12.sp,
-                    )
-                }
 
                 // Custom 0x Address Entry + 1-Tap Clipboard Paste
                 Row(
@@ -327,46 +290,9 @@ fun WalletBottomSheet(
                         Text("Use", fontWeight = FontWeight.Bold)
                     }
                 }
-
-                // 1-Tap Celo Sepolia Testnet Faucets
-                FaucetShortcutRow(onOpenUrl = { url, label -> launchDeepLink(url, label) })
             }
 
             Spacer(modifier = Modifier.height(6.dp))
-        }
-    }
-}
-
-@Composable
-private fun FaucetShortcutRow(onOpenUrl: (String, String) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(
-            text = "NEED TESTNET TOKENS? (CELO SEPOLIA FAUCETS)",
-            color = MoharColors.TextMuted,
-            fontFamily = FontFamily.Monospace,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 10.sp,
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            OutlinedButton(
-                onClick = { onOpenUrl(CELO_SEPOLIA_FAUCET_URL, "Browser") },
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, MoharColors.Gold.copy(alpha = 0.45f)),
-            ) {
-                Text("Get CELO ↗", color = MoharColors.GoldBright, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-            }
-            OutlinedButton(
-                onClick = { onOpenUrl(CIRCLE_USDC_FAUCET_URL, "Browser") },
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, MoharColors.MintBorder),
-            ) {
-                Text("Get USDC ↗", color = MoharColors.MintBright, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-            }
         }
     }
 }

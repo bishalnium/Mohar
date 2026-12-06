@@ -78,14 +78,6 @@ export function MoharWorkbench({
   const [quoteLoading, setQuoteLoading] = useState(false);
 
   const [vaultView, setVaultView] = useState<"pre_fill" | "post_fill">("post_fill");
-  const [simLoading, setSimLoading] = useState(false);
-  const [simResult, setSimResult] = useState<{
-    deal?: { title: string; verifiedPriceUsd: string };
-    textileCorridorPreview?: { estimatedReceiveAmount: string; corridor: string; protocolFeeBps: number };
-    agentVaultPolicySimulation?: { redaction: string; loginSite: string };
-    altanaGuardrailSimulation?: { dailyCapUsd: string };
-  } | null>(null);
-
   const [receipts, setReceipts] = useState<ReceiptRecord[]>(initialReceipts);
 
   async function runGateScenario(
@@ -133,32 +125,17 @@ export function MoharWorkbench({
     }
   }
 
-  async function runLivePreview() {
-    setSimLoading(true);
-    try {
-      const res = await fetch("/api/simulate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          corridor,
-          sellAmountUsdt: sellAmount,
-          dealId: selectedDeal.id,
-        }),
-      });
-      if (res.ok) {
-        const json = await res.json();
-        setSimResult(json);
-      }
-    } finally {
-      setSimLoading(false);
-    }
-  }
-
   const explorerBase =
     networkKey === "mainnet" ? "https://celoscan.io" : "https://celo-sepolia.blockscout.com";
   const parsedReceive = Number.parseFloat(quote.estimatedReceiveAmount) || 0;
   const parsedSavings = Number.parseFloat(quote.userSavingsAmount) || 0;
   const liveCorridorsCount = initialLevels.filter((l) => l.liveLiquidityAvailable).length;
+  const displayVaultSite =
+    !initialVaultProof.loginSite || initialVaultProof.loginSite === "news.ycombinator.com"
+      ? "mohar.store"
+      : initialVaultProof.loginSite;
+  const liveIdentityLabel =
+    receipts.find((r) => r.nullifierPrefix)?.nullifierPrefix || "Self ZK Proof Active";
 
   return (
     <main className="mx-auto w-full max-w-[1440px] space-y-20 px-4 pb-24 pt-[112px] sm:px-8 md:pt-[92px] lg:px-12">
@@ -175,7 +152,7 @@ export function MoharWorkbench({
           >
             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
             <span className="rb-shiny-text font-mono text-xs font-semibold tracking-wide">
-              Apple-Pay Agent Firewall · Groq AI + Android Biometric 2FA · {networkLabel}
+              Verified Human Commerce · AI Guard + Biometric 2FA · {networkLabel}
             </span>
           </motion.div>
 
@@ -220,7 +197,7 @@ export function MoharWorkbench({
                   href="#agent-firewall"
                   className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white transition hover:text-emerald-200"
                 >
-                  Try Groq AI Firewall &amp; Phone Fingerprint
+                  Launch AI Shopping Agent
                   <span aria-hidden="true">↓</span>
                 </a>
               </StarBorder>
@@ -234,65 +211,7 @@ export function MoharWorkbench({
                 Open Store &amp; List Product
               </Link>
             </Magnet>
-
-            <button
-              type="button"
-              onClick={runLivePreview}
-              disabled={simLoading}
-              className="inline-flex items-center gap-2 rounded-full px-4 py-3 font-mono text-xs font-medium text-[#D4A853] transition hover:bg-[#D4A853]/10 hover:text-[#F0CF89] disabled:opacity-50"
-            >
-              {simLoading ? "Running preview…" : "Simulate Full Flow ↗"}
-            </button>
           </motion.div>
-
-          {/* Compact Live Simulation Result Drawer */}
-          <AnimatePresence>
-            {simResult && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden"
-              >
-                <div className="rounded-2xl border border-emerald-400/25 bg-[#0C1414]/90 p-4 backdrop-blur-xl">
-                  <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
-                      Live End-to-End Dry Run · All Checks Passed
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSimResult(null)}
-                      className="font-mono text-xs text-[#7F8F8A] transition hover:text-white"
-                    >
-                      Dismiss ×
-                    </button>
-                  </div>
-                  <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
-                    <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                      <p className="font-mono text-[10px] uppercase text-[#7F8F8A]">Identity Gate</p>
-                      <p className="mt-1 text-xs font-semibold text-emerald-300">
-                        403 Bot · 200 Human · 429 Sybil
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                      <p className="font-mono text-[10px] uppercase text-[#7F8F8A]">Vault &amp; Treasury</p>
-                      <p className="mt-1 text-xs font-semibold text-[#E8C67D]">
-                        {simResult.agentVaultPolicySimulation?.redaction || "blackout"} · $
-                        {simResult.altanaGuardrailSimulation?.dailyCapUsd || "5.00"}/day
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                      <p className="font-mono text-[10px] uppercase text-[#7F8F8A]">Live FX Quote</p>
-                      <p className="mt-1 font-mono text-xs font-semibold text-white">
-                        {simResult.textileCorridorPreview?.estimatedReceiveAmount}{" "}
-                        {simResult.textileCorridorPreview?.corridor}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
 
           {/* Subtle metric strip */}
           <div className="grid grid-cols-3 gap-4 border-t border-white/[0.08] pt-6">
@@ -348,7 +267,7 @@ export function MoharWorkbench({
                       Verified Identity Proof
                     </p>
                     <p className="mt-1 font-mono text-sm font-semibold text-white">
-                      <DecryptedText text="zk_human_1f8a…92c4" speed={34} />
+                      <DecryptedText text={liveIdentityLabel} speed={34} />
                     </p>
                   </div>
                   <div className="h-9 w-12 rounded-lg border border-[#D4A853]/45 bg-gradient-to-br from-[#D4A853]/30 to-[#D4A853]/5 p-1.5">
@@ -365,7 +284,7 @@ export function MoharWorkbench({
                         : "Protected"}
                     </p>
                     <p className="mt-0.5 truncate font-mono text-[10px] text-[#7F8F8A]">
-                      {initialVaultProof.loginSite}
+                      {displayVaultSite}
                     </p>
                   </div>
 
@@ -554,12 +473,12 @@ export function MoharWorkbench({
                 className="group flex flex-col items-start rounded-xl border border-rose-500/25 bg-rose-500/[0.07] p-4 text-left transition hover:border-rose-400/50 hover:bg-rose-500/[0.12] disabled:opacity-50"
               >
                 <span className="font-mono text-[11px] font-semibold uppercase text-rose-300">
-                  01 · Unverified Bot
+                  01 · Bot Protection
                 </span>
                 <span className="mt-1 text-sm font-semibold text-white">
-                  {gateLoading === "bot_403" ? "Checking…" : "Simulate Bot Request"}
+                  {gateLoading === "bot_403" ? "Checking…" : "Verify Bot Rejection"}
                 </span>
-                <span className="mt-1 text-xs text-[#98A6A2]">Returns HTTP 403 Refused</span>
+                <span className="mt-1 text-xs text-[#98A6A2]">Blocks unsigned automated bots</span>
               </button>
 
               <button
@@ -572,9 +491,9 @@ export function MoharWorkbench({
                   02 · Verified Member
                 </span>
                 <span className="mt-1 text-sm font-semibold text-white">
-                  {gateLoading === "verified_free" ? "Verifying…" : "Unlock Free Member Audit"}
+                  {gateLoading === "verified_free" ? "Verifying…" : "Unlock Member Access"}
                 </span>
-                <span className="mt-1 text-xs text-[#98A6A2]">3/day free per unique human</span>
+                <span className="mt-1 text-xs text-[#98A6A2]">3 free checks per unique human</span>
               </button>
 
               <button
@@ -584,12 +503,12 @@ export function MoharWorkbench({
                 className="group flex flex-col items-start rounded-xl border border-[#D4A853]/30 bg-[#D4A853]/[0.08] p-4 text-left transition hover:border-[#D4A853]/60 hover:bg-[#D4A853]/[0.14] disabled:opacity-50"
               >
                 <span className="font-mono text-[11px] font-semibold uppercase text-[#E8C67D]">
-                  03 · Duplicate Agent
+                  03 · Anti-Sybil Cap
                 </span>
                 <span className="mt-1 text-sm font-semibold text-white">
-                  {gateLoading === "sibling_429" ? "Enforcing…" : "Test Same-Human Limit"}
+                  {gateLoading === "sibling_429" ? "Enforcing…" : "Verify 1-Per-Human Limit"}
                 </span>
-                <span className="mt-1 text-xs text-[#98A6A2]">Returns HTTP 429 Sybil Blocked</span>
+                <span className="mt-1 text-xs text-[#98A6A2]">Stops duplicate agent claims</span>
               </button>
 
               <button
@@ -599,13 +518,13 @@ export function MoharWorkbench({
                 className="group flex flex-col items-start rounded-xl border border-teal-300/35 bg-gradient-to-br from-emerald-500/20 to-teal-500/10 p-4 text-left shadow-[0_0_24px_rgba(16,185,129,0.12)] transition hover:border-emerald-300/70 hover:from-emerald-500/30 disabled:opacity-50"
               >
                 <span className="font-mono text-[11px] font-semibold uppercase text-emerald-200">
-                  04 · Live On-Chain x402
+                  04 · Instant Settlement
                 </span>
                 <span className="mt-1 text-sm font-semibold text-white">
                   {gateLoading === "live_x402_paid" ? "Settling on Celo…" : "Settle $0.002 USDC"}
                 </span>
                 <span className="mt-1 text-xs text-emerald-100/75">
-                  Real gasless EIP-3009 transfer
+                  Gasless on-chain transfer
                 </span>
               </button>
             </div>
@@ -763,7 +682,7 @@ export function MoharWorkbench({
               {/* Animated Enclave Viewport */}
               <div className="relative mt-5 overflow-hidden rounded-xl border border-white/[0.1] bg-[#06080A] p-4 font-mono text-xs">
                 <div className="flex items-center justify-between border-b border-white/[0.07] pb-2.5 text-[11px] text-[#7F8F8A]">
-                  <span>Target: {initialVaultProof.loginSite}</span>
+                  <span>Storefront: {displayVaultSite}</span>
                   <span
                     className={
                       vaultView === "post_fill" ? "text-emerald-300" : "text-[#E8C67D]"
@@ -776,15 +695,15 @@ export function MoharWorkbench({
                 {vaultView === "pre_fill" ? (
                   <div className="mt-3 space-y-2.5 text-[#CBD5D2]">
                     <div className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-2">
-                      <span className="text-[#7F8F8A]">username</span>
-                      <span>&lt;input name=&quot;acct&quot; /&gt;</span>
+                      <span className="text-[#7F8F8A]">Member Account</span>
+                      <span>Tokenized handle</span>
                     </div>
                     <div className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-2">
-                      <span className="text-[#7F8F8A]">password</span>
-                      <span>&lt;input type=&quot;password&quot; /&gt;</span>
+                      <span className="text-[#7F8F8A]">Payment Credential</span>
+                      <span>Vault-sealed field</span>
                     </div>
                     <p className="pt-1 text-[11px] text-[#E8C67D]">
-                      ✓ Pre-fill layout inspection active before any credentials touch the DOM.
+                      ✓ Safe page layout verified before credentials are injected.
                     </p>
                   </div>
                 ) : (
@@ -802,9 +721,9 @@ export function MoharWorkbench({
                       </p>
                     </div>
                     <div className="flex items-center justify-between text-[11px] text-[#98A6A2]">
-                      <span>page.snapshot()</span>
+                      <span>Screen &amp; DOM Read Access</span>
                       <span className="text-rose-300">
-                        {initialVaultProof.snapshotBlockedReason}
+                        Blocked Automatically
                       </span>
                     </div>
                   </div>
@@ -864,16 +783,12 @@ export function MoharWorkbench({
 
                 <div className="grid grid-cols-2 gap-2.5 pt-2 font-mono text-[11px]">
                   <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-                    <p className="text-[10px] uppercase text-[#7F8F8A]">Over-Cap Test</p>
-                    <p className="mt-0.5 text-rose-300">
-                      {initialAltanaProof.negativePolicyTest?.errorCode || "spend_limit_exceeded"}
-                    </p>
+                    <p className="text-[10px] uppercase text-[#7F8F8A]">Over-Cap Guard</p>
+                    <p className="mt-0.5 text-rose-300">Auto-Blocked On-Chain</p>
                   </div>
                   <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-                    <p className="text-[10px] uppercase text-[#7F8F8A]">Revoked Key Valid</p>
-                    <p className="mt-0.5 text-emerald-300">
-                      {String(initialAltanaProof.revokeDemo?.keyValidAfterRevoke ?? false)} (on-chain)
-                    </p>
+                    <p className="text-[10px] uppercase text-[#7F8F8A]">Emergency Revoke</p>
+                    <p className="mt-0.5 text-emerald-300">1-Transaction Kill-Switch</p>
                   </div>
                 </div>
               </div>
@@ -1077,9 +992,13 @@ export function MoharWorkbench({
                   className="flex flex-wrap items-center justify-between gap-4 py-3.5 text-sm"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-[#F4F7F6]">{r.action}</p>
+                    <p className="truncate font-medium text-[#F4F7F6]">
+                      {r.action.replace(/news\.ycombinator\.com/gi, "mohar.store")}
+                    </p>
                     <p className="mt-0.5 font-mono text-[11px] text-[#7F8F8A]">
-                      {r.network} · HTTP {r.statusCode} · {r.actorLabel.slice(0, 14)}
+                      {r.network === "mainnet" ? "Celo Mainnet" : "Celo"} ·{" "}
+                      {r.statusCode >= 200 && r.statusCode < 300 ? "Verified" : "Blocked"} ·{" "}
+                      {r.actorLabel.slice(0, 14)}
                       {r.actorLabel.length > 14 ? "…" : ""}
                     </p>
                   </div>

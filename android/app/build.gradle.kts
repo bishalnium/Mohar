@@ -16,11 +16,11 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
-        // 127.0.0.1 routes cleanly via `adb reverse tcp:3000 tcp:3000` on real USB phones & emulators
-        buildConfigField("String", "API_BASE_URL", "\"http://127.0.0.1:3000\"")
-        buildConfigField("String", "CELO_SEPOLIA_RPC", "\"https://forno.celo-sepolia.celo-testnet.org\"")
-        buildConfigField("String", "CELO_SEPOLIA_USDC", "\"0x01C5C0122039549AD1493B8220cABEdD739BC44E\"")
-        buildConfigField("String", "EXPLORER_BASE_URL", "\"https://celo-sepolia.blockscout.com\"")
+        // Production Celo Mainnet + Vercel HTTPS API
+        buildConfigField("String", "API_BASE_URL", "\"https://mohar-nine.vercel.app\"")
+        buildConfigField("String", "CELO_RPC", "\"https://forno.celo.org\"")
+        buildConfigField("String", "CELO_USDC", "\"0xcebA9300f2b948710d2653dD7B07f33A8B32118C\"")
+        buildConfigField("String", "EXPLORER_BASE_URL", "\"https://celoscan.io\"")
         buildConfigField("String", "REOWN_PROJECT_ID", "\"\"")
     }
 

@@ -218,7 +218,7 @@ class MoharRepository(
     }
 
     /**
-     * Reads live CELO and USDC balances directly from Celo Sepolia JSON-RPC (no backend required).
+     * Reads live CELO and USDC balances directly from Celo Mainnet JSON-RPC.
      */
     suspend fun fetchCeloOnChainBalances(address: String): Result<CeloBalances> =
         withContext(Dispatchers.IO) {
@@ -230,7 +230,7 @@ class MoharRepository(
                     val usdcDef = async {
                         rpcCall(
                             "eth_call",
-                            """[{"to":"${BuildConfig.CELO_SEPOLIA_USDC}","data":"$usdcCallData"},"latest"]"""
+                            """[{"to":"${BuildConfig.CELO_USDC}","data":"$usdcCallData"},"latest"]"""
                         )
                     }
                     celoDef.await() to usdcDef.await()
@@ -252,7 +252,7 @@ class MoharRepository(
     private fun rpcCall(method: String, rawParamsJson: String): String {
         val bodyStr = """{"jsonrpc":"2.0","id":1,"method":"$method","params":$rawParamsJson}"""
         val req = Request.Builder()
-            .url(BuildConfig.CELO_SEPOLIA_RPC)
+            .url(BuildConfig.CELO_RPC)
             .post(bodyStr.toRequestBody(jsonMedia))
             .build()
         client.newCall(req).execute().use { res ->

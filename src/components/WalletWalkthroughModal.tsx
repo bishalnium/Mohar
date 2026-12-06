@@ -60,7 +60,7 @@ const STEPS = [
     caption: "Zoomed Focus: Fixed Translucent Navbar · Celo Wallet · Live Corridor Ticker",
     highlights: [
       "Zero-shift persistent top navigation",
-      "Instant Celo Sepolia / Mainnet wallet support",
+      "Instant Celo Mainnet wallet support",
       "Replay this walkthrough anytime from your wallet menu",
     ],
   },

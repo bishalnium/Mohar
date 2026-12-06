@@ -128,7 +128,7 @@ fun GuardScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Button(
-                        onClick = { onEvaluateRule(dealId, "news.ycombinator.com", 3.50) },
+                        onClick = { onEvaluateRule(dealId, "mohar.store", 3.50) },
                         enabled = !state.policyEvaluating,
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(12.dp),

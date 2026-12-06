@@ -321,7 +321,7 @@ fun HomeScreen(
 
                 if (state.receipts.isEmpty()) {
                     Text(
-                        text = "Open Deals to settle a live $0.002 USDC x402 transaction on Celo Sepolia.",
+                        text = "Open Deals to settle a live $0.002 USDC x402 transaction on Celo Mainnet.",
                         color = MoharColors.TextSecondary,
                         fontSize = 13.sp,
                     )

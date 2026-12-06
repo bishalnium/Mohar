@@ -185,7 +185,7 @@ export const TEXTILE_FX_CONSTANTS = {
 
 export function getActiveNetworkKey(): CeloNetworkKey {
   loadLocalEnv();
-  return process.env.CELO_NETWORK === "mainnet" ? "mainnet" : "sepolia";
+  return process.env.CELO_NETWORK === "sepolia" ? "sepolia" : "mainnet";
 }
 
 export function getActiveNetwork(): NetworkConfig {

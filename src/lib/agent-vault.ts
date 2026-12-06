@@ -1,13 +1,10 @@
-import {
-  chromium,
-  listTokens,
-  payRequest,
-  SelfAgentPayError,
-  tokensForUrl,
-  type TokenCatalog,
-} from "@agentvault/playwright";
+import type { TokenCatalog } from "@agentvault/playwright";
 import { loadLocalEnv } from "../config/env";
 import { appendReceipt, readLedger, writeLedger } from "./store";
+
+async function loadAgentVaultSdk() {
+  return import("@agentvault/playwright");
+}
 
 export interface SanitizedVaultCatalog {
   configured: boolean;
@@ -77,6 +74,7 @@ export async function getSanitizedVaultCatalog(): Promise<SanitizedVaultCatalog>
   }
 
   try {
+    const { listTokens } = await loadAgentVaultSdk();
     const catalog = await listTokens();
     return {
       configured: true,
@@ -136,6 +134,7 @@ export async function runLiveVaultSignInProof(
     throw new Error("Missing SELF_AGENT_PAY_API_KEY in .env.local");
   }
 
+  const { chromium, SelfAgentPayError, tokensForUrl } = await loadAgentVaultSdk();
   const scoped = await tokensForUrl(targetUrl);
   const login = scoped.logins[0];
   if (!login) {
@@ -258,6 +257,7 @@ export async function runVaultBuyCheck(opts: {
   if (!ensureVaultEnv()) {
     throw new Error("Missing SELF_AGENT_PAY_API_KEY in .env.local");
   }
+  const { listTokens, payRequest, SelfAgentPayError } = await loadAgentVaultSdk();
   const catalog = await listTokens();
   const wallet = catalog.wallets?.[0];
   if (!wallet) {

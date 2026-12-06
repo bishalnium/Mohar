@@ -28,7 +28,7 @@ data class MerchantDealDto(
 data class ReceiptDto(
     val id: String,
     val createdAt: String = "",
-    val network: String = "sepolia",
+    val network: String = "mainnet",
     val track: String = "self_agent_id",
     val action: String,
     val actorType: String = "builder_self_test",
@@ -46,7 +46,7 @@ data class ReceiptDto(
 @Immutable
 @Serializable
 data class VaultProofDto(
-    val loginSite: String = "news.ycombinator.com",
+    val loginSite: String = "mohar.store",
     val walletHandle: String? = null,
     val redactionMode: String = "blackout",
     val snapshotBlockedReason: String? = "sensitive_data_blocked",
@@ -77,7 +77,7 @@ data class AltanaProofDto(
 
 @Serializable
 data class StatsResponse(
-    val network: String = "sepolia",
+    val network: String = "mainnet",
     val chainId: Int = 11142220,
     val attributionTag: String = "celo_a6158fa5c21b",
     val totalReceipts: Int = 0,

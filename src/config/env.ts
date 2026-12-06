@@ -37,7 +37,16 @@ export function loadLocalEnv(cwd: string = process.cwd()): void {
 
 export function getAppUrl(): string {
   loadLocalEnv();
-  return (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/$/, "");
+  const configured = (process.env.NEXT_PUBLIC_APP_URL || "").trim().replace(/\/$/, "");
+  if (configured && !(process.env.VERCEL === "1" && configured.includes("localhost"))) {
+    return configured;
+  }
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || "";
+  if (vercelHost) {
+    return `https://${vercelHost.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
+  }
+  return "http://localhost:3000";
 }
 
 export function isMainnetSpendAllowed(): boolean {
