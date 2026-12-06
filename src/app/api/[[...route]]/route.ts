@@ -153,7 +153,10 @@ app.get("/stats", async (c) => {
     vaultProof: ledger.vaultProof,
     altanaProof: ledger.altanaProof,
     erc8004: ledger.erc8004,
-    recentReceipts: ledger.receipts.slice(0, 20),
+    recentReceipts: (net.key === "mainnet"
+      ? ledger.receipts.filter((r) => r.network === "mainnet")
+      : ledger.receipts
+    ).slice(0, 20),
   });
 });
 

@@ -230,12 +230,40 @@ async function getNeonSql() {
   return sql;
 }
 
+function mergeSeedMainnetProofs(dbLedger: LedgerData): LedgerData {
+  const seed = readInitialData();
+  const existingIds = new Set((dbLedger.receipts || []).map((r) => r.id));
+  const missingMainnetReceipts = (seed.receipts || []).filter(
+    (r) => r.network === "mainnet" && !existingIds.has(r.id)
+  );
+  const mergedReceipts = [...missingMainnetReceipts, ...(dbLedger.receipts || [])]
+    .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""))
+    .slice(0, 100);
+
+  return {
+    ...dbLedger,
+    receipts: mergedReceipts,
+    erc8004: {
+      agentId: dbLedger.erc8004?.agentId || seed.erc8004?.agentId || null,
+      registrationTxHash:
+        dbLedger.erc8004?.registrationTxHash || seed.erc8004?.registrationTxHash || null,
+      selfAgentId: dbLedger.erc8004?.selfAgentId || seed.erc8004?.selfAgentId || null,
+      siblingSelfAgentId:
+        dbLedger.erc8004?.siblingSelfAgentId || seed.erc8004?.siblingSelfAgentId || null,
+      externalRatingsCount: Math.max(
+        dbLedger.erc8004?.externalRatingsCount || 0,
+        seed.erc8004?.externalRatingsCount || 0
+      ),
+    },
+  };
+}
+
 export async function readLedger(): Promise<LedgerData> {
   const sql = await getNeonSql().catch(() => null);
   if (sql) {
     const rows = await sql`SELECT payload FROM mohar_ledger WHERE id = 'singleton' LIMIT 1`;
     if (rows.length > 0 && rows[0]?.payload) {
-      return rows[0].payload as LedgerData;
+      return mergeSeedMainnetProofs(rows[0].payload as LedgerData);
     }
   }
   if (!memoryCache) {

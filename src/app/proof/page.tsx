@@ -9,6 +9,10 @@ export const dynamic = "force-dynamic";
 export default async function ProofPage() {
   const net = getActiveNetwork();
   const ledger = await readLedger();
+  const visibleReceipts =
+    net.key === "mainnet"
+      ? ledger.receipts.filter((r) => r.network === "mainnet")
+      : ledger.receipts;
   const displayVaultSite =
     !ledger.vaultProof.loginSite || ledger.vaultProof.loginSite === "news.ycombinator.com"
       ? "mohar.store"
@@ -69,10 +73,10 @@ export default async function ProofPage() {
         <SpotlightCard className="p-5">
           <p className="font-mono text-[11px] uppercase text-[#7F8F8A]">Verified Receipts</p>
           <p className="mt-1.5 font-display text-2xl font-bold text-white">
-            {ledger.receipts.length}
+            {visibleReceipts.length}
           </p>
           <p className="mt-1 font-mono text-xs text-[#7F8F8A]">
-            Settled &amp; audited on Celo
+            Settled &amp; audited on {net.label}
           </p>
         </SpotlightCard>
       </section>
@@ -81,9 +85,9 @@ export default async function ProofPage() {
       <SpotlightCard className="p-6">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
           <h2 className="font-display text-lg font-bold text-white">Verified Activity History</h2>
-          <span className="font-mono text-xs text-emerald-300">{ledger.receipts.length} records</span>
+          <span className="font-mono text-xs text-emerald-300">{visibleReceipts.length} records</span>
         </div>
-        {ledger.receipts.length === 0 ? (
+        {visibleReceipts.length === 0 ? (
           <p className="mt-4 text-sm text-[#98A6A2]">
             Your verified checkouts, instant rebates, and on-chain settlements appear here
             automatically.
@@ -100,7 +104,7 @@ export default async function ProofPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.06]">
-                {ledger.receipts.map((r) => (
+                {visibleReceipts.map((r) => (
                   <tr key={r.id}>
                     <td className="py-3 pr-4 text-[#F4F7F6]">
                       <p className="font-medium">

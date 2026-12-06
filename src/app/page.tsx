@@ -16,6 +16,11 @@ export default async function HomePage() {
     getCorridorQuote("wBRL", "5.00"),
   ]);
 
+  const visibleReceipts =
+    net.key === "mainnet"
+      ? ledger.receipts.filter((r) => r.network === "mainnet")
+      : ledger.receipts;
+
   return (
     <MoharWorkbench
       deals={MERCHANT_DEALS}
@@ -25,7 +30,7 @@ export default async function HomePage() {
       initialQuote={initialQuote}
       initialVaultProof={ledger.vaultProof}
       initialAltanaProof={ledger.altanaProof}
-      initialReceipts={ledger.receipts}
+      initialReceipts={visibleReceipts}
     />
   );
 }
