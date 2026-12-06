@@ -21,6 +21,7 @@ import {
 import { evaluateAccessGate, verifyVerifiedTierGate } from "../src/lib/self-gate";
 import { assertVaultTokenHandle } from "../src/lib/agent-vault";
 import {
+  extractGeminiInteractionText,
   fallbackAnalyzeCheckoutRisk,
   fallbackPlanPurchase,
 } from "../src/lib/groq-agent";
@@ -337,4 +338,12 @@ test("Groq agent firewall deterministic fallback flags prompt injections and pla
   });
   assert.equal(safeRisk.threatCategory, "SAFE");
   assert.ok(safeRisk.riskScore <= 20);
+
+  const parsedText = extractGeminiInteractionText({
+    steps: [
+      { type: "thought" },
+      { type: "model_output", content: [{ type: "text", text: '{"riskScore":100}' }] },
+    ],
+  });
+  assert.equal(parsedText, '{"riskScore":100}');
 });

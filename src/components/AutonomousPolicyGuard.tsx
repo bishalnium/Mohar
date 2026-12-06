@@ -355,11 +355,11 @@ export function AutonomousPolicyGuard({ selectedDeal }: AutonomousPolicyGuardPro
             <div className="rounded-xl border border-white/[0.1] bg-black/30 p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
-                  Groq AI Autonomous Shopping Agent (gpt-oss-20b)
+                  Mohar AI Shopping Agent (Gemini 3.5 Flash-Lite + Groq Failover)
                 </p>
                 {aiRisk && (
                   <span className="rounded-full bg-white/[0.08] px-2 py-0.5 font-mono text-[10px] text-[#E8C67D]">
-                    {aiRisk.aiPowered ? "AI Live" : "Fallback"} · Risk {aiRisk.riskScore}/100
+                    {aiRisk.aiPowered ? aiRisk.model : "Fallback"} · Risk {aiRisk.riskScore}/100
                   </span>
                 )}
               </div>

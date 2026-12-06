@@ -609,8 +609,9 @@ app.post("/v1/checkout-intent", async (c) => {
   }
 
   // Out-of-policy or prompt-injection threat -> escalate to 120 FPS Android Hardware Biometric Co-Signer!
+  const aiProviderTag = aiRisk.model.startsWith("gemini") ? "Gemini AI" : "Groq AI";
   const reasonPrefix = aiRisk.aiPowered
-    ? `[Groq AI · Risk ${aiRisk.riskScore}/100] `
+    ? `[${aiProviderTag} · Risk ${aiRisk.riskScore}/100] `
     : `[Firewall · Risk ${aiRisk.riskScore}/100] `;
 
   const approval = await createBiometricApproval({
@@ -621,7 +622,7 @@ app.post("/v1/checkout-intent", async (c) => {
     dailyCapUsd: getSecurityPolicy().dailyCapUsd,
     reason: `${reasonPrefix}${aiRisk.reasoning}`,
     threatLevel: isThreat ? "CRITICAL_THREAT" : "ELEVATED",
-    agentLabel: body.agentLabel || "Mohar Groq Autonomous Buyer",
+    agentLabel: body.agentLabel || `Mohar AI Buyer (${aiRisk.model})`,
     policyDigest: evaluation.integrityHash,
     corridorCurrency: deal.corridorCurrency,
     estimatedRebate: evaluation.estimatedRebate || `${deal.rebateUsdt} ${deal.corridorCurrency}`,
@@ -684,7 +685,7 @@ app.post("/agent/chat-buy", async (c) => {
         model: plan.model,
         aiPowered: plan.aiPowered,
       },
-      message: `${plan.aiPowered ? "[Groq AI · gpt-oss-20b] " : ""}${plan.agentReasoning}`,
+      message: `${plan.aiPowered ? `[AI · ${plan.model}] ` : ""}${plan.agentReasoning}`,
     });
   }
 
@@ -698,8 +699,9 @@ app.post("/agent/chat-buy", async (c) => {
     promptInjectionTest: plan.promptInjectionDetected,
   });
 
+  const chatAiProvider = aiRisk.model.startsWith("gemini") ? "Gemini AI" : "Groq AI";
   const reasonPrefix = aiRisk.aiPowered
-    ? `[Groq AI · Risk ${aiRisk.riskScore}/100] `
+    ? `[${chatAiProvider} · Risk ${aiRisk.riskScore}/100] `
     : `[Firewall · Risk ${aiRisk.riskScore}/100] `;
 
   const approval = await createBiometricApproval({
@@ -710,7 +712,7 @@ app.post("/agent/chat-buy", async (c) => {
     dailyCapUsd: getSecurityPolicy().dailyCapUsd,
     reason: `${reasonPrefix}${aiRisk.reasoning}`,
     threatLevel: isThreat ? "CRITICAL_THREAT" : "ELEVATED",
-    agentLabel: plan.aiPowered ? "Groq AI Buyer (gpt-oss-20b)" : "Mohar Autonomous Buyer",
+    agentLabel: plan.aiPowered ? `Mohar AI Buyer (${plan.model})` : "Mohar Autonomous Buyer",
     policyDigest: evaluation.integrityHash,
     corridorCurrency: deal.corridorCurrency,
     estimatedRebate: evaluation.estimatedRebate || `${deal.rebateUsdt} ${deal.corridorCurrency}`,
