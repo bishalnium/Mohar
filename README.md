@@ -5,7 +5,7 @@
 [![ERC-8004](https://img.shields.io/badge/ERC--8004-Agent%20%2310307-10B981)](https://celoscan.io/tx/0x0dc08035dc3f5830c607564d33b824dc2dcad1c1ad7eb442471b6da6c581d02a)
 [![Self Agent ID](https://img.shields.io/badge/Self%20Agent%20ID-%23289%20%26%20%23291-0EA5E9)](https://agent-api.self.xyz/api/agent/info/42220/289)
 
-**[Live Production App](https://mohar-nine.vercel.app)** · **[Public Mainnet Proof Ledger](https://mohar-nine.vercel.app/proof)** · **[Self-Serve Storefront](https://mohar-nine.vercel.app/store)** · **[Automated Reviewer Guide](AGENT.md)** · **[Explainer Video](videos/explainer.mp4)**
+**[Live Production App](https://mohar-nine.vercel.app)** · **[Public Mainnet Proof Ledger](https://mohar-nine.vercel.app/proof)** · **[Self-Serve Storefront](https://mohar-nine.vercel.app/store)** · **[X / Twitter (@Mohar_celo)](https://x.com/Mohar_celo)** · **[Automated Reviewer Guide](AGENT.md)** · **[Full Demo Video](videos/mohar-final-demo.mp4)**
 
 ---
 

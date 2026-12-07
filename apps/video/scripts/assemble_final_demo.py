@@ -52,8 +52,8 @@ LIVE_CLIPS = [
         "label": "LIVE DEMO 03 · AI FIREWALL & ANDROID FINGERPRINT FREEZE",
         "voiceover": (
             "Third, watch what happens when a hostile prompt injection tries to sneak a 199-dollar charge past your agent. "
-            "Mohar's AI firewall catches the attack instantly and freezes the checkout. "
-            "Right on your Android phone, Mohar pops a live hardware fingerprint prompt — one tap on Reject and Freeze locks the entire agent globally."
+            "Safe small purchases clear automatically, while Mohar's AI firewall catches the attack instantly and holds the checkout for phone confirmation. "
+            "One tap on Reject and Freeze from the paired Motorola Android app locks the entire agent globally with an HTTP 423 kill-switch."
         ),
     },
     {
@@ -154,7 +154,7 @@ async def main() -> None:
             "-c:v",
             "libx264",
             "-preset",
-            "medium",
+            "fast",
             "-crf",
             "18",
             "-c:a",
