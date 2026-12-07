@@ -14,11 +14,11 @@ import {
 import { COLORS, FONTS } from "../theme";
 
 const POLICY_GUARDS = [
-  { id: "01", title: "Self ZK Human Proof", detail: "self-gate.ts · 1-per-human nullifier" },
-  { id: "02", title: "Merchant Host Allowlist", detail: "mohar.store · news.ycombinator.com" },
-  { id: "03", title: "Altana Spend Cap", detail: "$5.00/tx · $5.00/day smart wallet" },
-  { id: "04", title: "Textile FX v2 Live Quote", detail: "2 bps · wBRL / wARS / IDRX / cNGN" },
-  { id: "05", title: "Emergency Circuit Breaker", detail: "Global HTTP 423 Kill-Switch" },
+  { id: "01", title: "Real Human Proof", detail: "1 verified person per member discount" },
+  { id: "02", title: "Trusted Store Check", detail: "Blocks phishing & fake checkout sites" },
+  { id: "03", title: "Strict Spend Limit", detail: "Auto-blocks any order over your cap" },
+  { id: "04", title: "Instant Local Rebate", detail: "2 bps local-currency cashback on Celo" },
+  { id: "05", title: "Emergency Freeze", detail: "1-tap global pause from your phone" },
 ];
 
 export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
@@ -67,7 +67,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
       >
         <SectionBanner
           title="HOW IT WORKS"
-          subtitle="NEURALNEST STORE + MOBILE APP + GEMINI AI + 5 LIVE GUARDS"
+          subtitle="WEB STORE + ANDROID GUARDIAN + AI FIREWALL"
           accentColor={COLORS.teal}
           compact
         />
@@ -119,7 +119,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
               fontFamily={FONTS.mono}
               fontSize="16"
             >
-              • POST /api/merchants/listings
+              • Sellers list member deals
             </text>
             <text
               x="50"
@@ -128,7 +128,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
               fontFamily={FONTS.mono}
               fontSize="16"
             >
-              • POST /api/store/checkout
+              • AI agents shop &amp; pay safely
             </text>
             <text
               x="50"
@@ -137,7 +137,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
               fontFamily={FONTS.mono}
               fontSize="16"
             >
-              • POST /api/v1/checkout-intent
+              • Owners approve on Android
             </text>
 
             {/* Connector Down to Groq Box */}
@@ -171,7 +171,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
               fontWeight="700"
               letterSpacing="1.8"
             >
-              AI FIREWALL · GEMINI LIVE
+              LIVE AI SAFETY CHECK
             </text>
             <text
               x="50"
@@ -181,7 +181,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
               fontSize="26"
               fontWeight="700"
             >
-              Gemini 3.5 Flash-Lite
+              Gemini AI Firewall
             </text>
             <text
               x="50"
@@ -190,7 +190,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
               fontFamily={FONTS.mono}
               fontSize="16"
             >
-              POST /api/agent/chat-buy
+              Catches prompt injections live
             </text>
             <text
               x="50"
@@ -199,7 +199,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
               fontFamily={FONTS.mono}
               fontSize="15"
             >
-              Risk score (0–100) + offline fallback
+              Scores every purchase 0–100
             </text>
           </g>
 

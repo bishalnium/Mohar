@@ -28,40 +28,41 @@ LIVE_CLIPS = [
     {
         "id": "clip1",
         "file": "clip1.mp4",
-        "label": "LIVE DEMO 01 · SELF AGENT ID #289 & SIBLING #291 SYBIL BLOCK",
+        "label": "LIVE DEMO 01 · REAL HUMAN PROOF & ANTI-SYBIL BLOCK",
         "voiceover": (
-            "First, on Mohar live on Celo Mainnet, an unsigned bot is immediately blocked with HTTP 403 before prices are revealed. "
-            "Next, Self Agent ID number 289 — verified on-chain via an Indian e-Aadhaar zero-knowledge proof — unlocks NeuralNest's discounted developer kit and settles point-zero-zero-two USDC gaslessly on Celoscan. "
-            "When sibling agent number 291 from the exact same human tries to claim a second rebate, Mohar catches the shared ZK nullifier and blocks it with HTTP 429 before any payment settles."
+            "First, watch Mohar stop bots and duplicate accounts live on Celo Mainnet. "
+            "An unverified bot is turned away immediately before prices are even shown. "
+            "Next, a verified human agent unlocks the member discount and settles a real gasless USDC payment on Celoscan. "
+            "When a second agent belonging to the exact same human tries to double-claim, Mohar recognizes the shared human proof and blocks it before any payment happens."
         ),
     },
     {
         "id": "clip2",
         "file": "clip2.mp4",
-        "label": "LIVE DEMO 02 · AGENT VAULT BLACKOUT, CAP REFUSAL & USEBUY.AI TX",
+        "label": "LIVE DEMO 02 · ZERO-SECRET AGENT VAULT & SPEND CAP",
         "voiceover": (
-            "Second, inside Agent Vault on Celo Mainnet, Mohar authenticates into Hacker News using inert mock tokens under full blackout redaction — the AI never sees a raw password or card number. "
-            "When a request exceeds its spending cap, Agent Vault refuses it with price-over-max and zero spend. "
-            "With owner approval, our funded Agent Vault wallet settles point-zero-zero-five USDC on Celoscan to buy live Reddit market intelligence from usebuy.ai."
+            "Second, inside Agent Vault on Celo Mainnet, Mohar signs into a live website using placeholder tokens under full blackout redaction — the AI never sees a real password or card number. "
+            "When a request goes over its spending cap, Agent Vault blocks it immediately with zero money spent. "
+            "With owner approval, our funded Agent Vault wallet settles a live USDC payment on Celoscan for real market intelligence."
         ),
     },
     {
         "id": "clip3",
         "file": "clip3.mp4",
-        "label": "LIVE DEMO 03 · GEMINI AI FIREWALL + ANDROID 120 FPS FINGERPRINT 2FA",
+        "label": "LIVE DEMO 03 · AI FIREWALL & ANDROID FINGERPRINT FREEZE",
         "voiceover": (
-            "Third, watch what happens when a hostile prompt injection tries to force a 199-dollar upsell on an untrusted host. "
-            "Gemini 3.5 Flash-Lite flags it as a critical threat and pauses checkout at HTTP 202. "
-            "Instantly, Mohar's native 120 FPS Kotlin Compose Android companion app pops a hardware BiometricPrompt sheet — one tap on Reject and Freeze locks the entire agent globally with HTTP 423."
+            "Third, watch what happens when a hostile prompt injection tries to sneak a 199-dollar charge past your agent. "
+            "Mohar's AI firewall catches the attack instantly and freezes the checkout. "
+            "Right on your Android phone, Mohar pops a live hardware fingerprint prompt — one tap on Reject and Freeze locks the entire agent globally."
         ),
     },
     {
         "id": "clip4",
         "file": "clip4.mp4",
-        "label": "LIVE DEMO 04 · NEURALNEST STOREFRONT, PROOF LEDGER & VERIFY:MAINNET",
+        "label": "LIVE DEMO 04 · STOREFRONT, LOCAL REBATES & ON-CHAIN VERIFY",
         "voiceover": (
-            "Finally, NeuralNest Developer Desk lists real discounted developer kits on Mohar Store with live two-basis-point Textile FX quotes and stored license delivery. "
-            "Every receipt lives on our public Proof Ledger, and any judge can verify all four Celo Mainnet transactions, ERC-8004 identity 10307, and Self Agents 289 and 291 in seconds with npm run verify:mainnet."
+            "Finally, merchants can list member deals on Mohar Store with instant local-currency rebates and real license delivery. "
+            "Every transaction is logged publicly on our Proof Ledger, and anyone can verify all four Celo Mainnet transactions and both Self human proofs in seconds with one command."
         ),
     },
 ]

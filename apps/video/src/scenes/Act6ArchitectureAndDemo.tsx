@@ -16,34 +16,32 @@ import { COLORS, FONTS } from "../theme";
 const STACK_LAYERS = [
   {
     id: "LAYER 01",
-    title: "UNIFIED WEB + NATIVE MOBILE EXPERIENCE",
+    title: "UNIFIED WEB + NATIVE ANDROID",
     accent: COLORS.mint,
     chips: [
-      "Next.js 16 Web App (/ Workbench · /store Self-Serve · /proof Ledger)",
-      "Native 120 FPS Kotlin Compose Android App (LiquidGlass.kt)",
-      "MetaMask · Valora · MiniPay Wallets + BiometricPrompt 2FA",
+      "Live Web Storefront & Proof Ledger",
+      "Native 120 FPS Android Companion App",
+      "Hardware Fingerprint Co-Signer & Kill-Switch",
     ],
   },
   {
     id: "LAYER 02",
-    title: "COMMERCE, AI & SECURITY ENGINE",
+    title: "ZERO-SECRET SECURITY & AI FIREWALL",
     accent: COLORS.teal,
     chips: [
-      "Hono API (src/app/api/[[...route]]/route.ts)",
-      "Self Gate (self-gate.ts) · Agent Vault (agent-vault.ts)",
-      "Gemini 3.5 Flash-Lite AI Firewall · 5-Stage Policy (security.ts)",
-      "Textile FX v2 (textile.ts) · Stdio MCP Server (src/mcp/server.ts)",
+      "Self Human Proof Gate (Bots & Clones Blocked)",
+      "Agent Vault Blackout Proxy & Spend Limits",
+      "Gemini AI Prompt-Injection Defense",
     ],
   },
   {
     id: "LAYER 03",
-    title: "ON-CHAIN CELO SETTLEMENT & QUALITY",
+    title: "CELO MAINNET SETTLEMENT",
     accent: COLORS.goldBright,
     chips: [
-      "Celo x402 Facilitator ($0.002 vs $0.050)",
-      "Altana KeyStore (0x83b3…7cd27c · $5/day cap)",
-      "Self Registry · ERC-8004 · ERC-8021 (celo_a6158fa5c21b)",
-      "14 Offline Node Tests + 2 Android JUnit Tests · 0 Prod Vulns",
+      "Gasless x402 Stablecoin Payments",
+      "2 bps Local-Currency FX Rebates",
+      "Public On-Chain Receipts & Agent Identity",
     ],
   },
 ];

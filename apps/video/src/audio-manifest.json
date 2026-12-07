@@ -3,8 +3,8 @@
   "width": 1920,
   "height": 1080,
   "voice": "en-US-AndrewMultilingualNeural",
-  "totalFrames": 4899,
-  "totalDurationSec": 163.3,
+  "totalFrames": 3345,
+  "totalDurationSec": 111.5,
   "ambientFile": "audio/ambient-bed.wav",
   "whooshFile": "audio/whoosh.wav",
   "segments": [
@@ -14,21 +14,21 @@
       "beat": 1,
       "audioFile": "audio/act1_q1.wav",
       "startFrame": 0,
-      "durationFrames": 397,
-      "audioStartFrame": 10,
-      "speechFrames": 373,
-      "speechDurationSec": 12.42,
-      "totalDurationSec": 13.233,
+      "durationFrames": 297,
+      "audioStartFrame": 9,
+      "speechFrames": 275,
+      "speechDurationSec": 9.18,
+      "totalDurationSec": 9.9,
       "captions": [
         {
-          "text": "Why can't an indie studio offer a 67% regional discount online?",
-          "startFrame": 10,
-          "endFrame": 191
+          "text": "Why do online stores block AI shopping agents?",
+          "startFrame": 9,
+          "endFrame": 114
         },
         {
-          "text": "Bot farms spin up thousands of wallets and drain promos in seconds.",
-          "startFrame": 191,
-          "endFrame": 383
+          "text": "Bot farms spin up thousands of fake wallets and drain discounts in seconds.",
+          "startFrame": 114,
+          "endFrame": 284
         }
       ]
     },
@@ -37,22 +37,22 @@
       "act": 1,
       "beat": 2,
       "audioFile": "audio/act1_q2.wav",
-      "startFrame": 397,
-      "durationFrames": 289,
+      "startFrame": 297,
+      "durationFrames": 279,
       "audioStartFrame": 8,
-      "speechFrames": 267,
-      "speechDurationSec": 8.906,
-      "totalDurationSec": 9.633,
+      "speechFrames": 259,
+      "speechDurationSec": 8.622,
+      "totalDurationSec": 9.3,
       "captions": [
         {
-          "text": "How can an AI procurement agent sign in and pay across the web",
+          "text": "And why are people afraid to let AI shop for them?",
           "startFrame": 8,
-          "endFrame": 149
+          "endFrame": 107
         },
         {
-          "text": "without ever seeing your password, card, or wallet key?",
-          "startFrame": 149,
-          "endFrame": 275
+          "text": "Giving an AI raw passwords or cards is one trick away from draining your wallet.",
+          "startFrame": 107,
+          "endFrame": 266
         }
       ]
     },
@@ -61,22 +61,22 @@
       "act": 1,
       "beat": 3,
       "audioFile": "audio/act1_q3.wav",
-      "startFrame": 686,
-      "durationFrames": 182,
+      "startFrame": 576,
+      "durationFrames": 213,
       "audioStartFrame": 8,
-      "speechFrames": 160,
-      "speechDurationSec": 5.338,
-      "totalDurationSec": 6.067,
+      "speechFrames": 193,
+      "speechDurationSec": 6.439,
+      "totalDurationSec": 7.1,
       "captions": [
         {
-          "text": "And what stops a prompt-injected checkout from draining your treasury",
+          "text": "What if one seal proved you're a real human",
           "startFrame": 8,
-          "endFrame": 113
+          "endFrame": 102
         },
         {
-          "text": "before you approve it on your phone?",
-          "startFrame": 113,
-          "endFrame": 168
+          "text": "and protected every dollar your agent spends?",
+          "startFrame": 102,
+          "endFrame": 201
         }
       ]
     },
@@ -85,27 +85,27 @@
       "act": 2,
       "beat": 1,
       "audioFile": "audio/act2_problem.wav",
-      "startFrame": 868,
-      "durationFrames": 496,
-      "audioStartFrame": 10,
-      "speechFrames": 470,
-      "speechDurationSec": 15.655,
-      "totalDurationSec": 16.533,
+      "startFrame": 789,
+      "durationFrames": 373,
+      "audioStartFrame": 9,
+      "speechFrames": 350,
+      "speechDurationSec": 11.652,
+      "totalDurationSec": 12.433,
       "captions": [
         {
-          "text": "Agentic commerce breaks on both sides of checkout.",
-          "startFrame": 10,
-          "endFrame": 145
+          "text": "AI commerce is stuck on both sides of checkout.",
+          "startFrame": 9,
+          "endFrame": 111
         },
         {
-          "text": "Sellers lose margins to sybil bot farms and 5% card FX fees.",
-          "startFrame": 145,
-          "endFrame": 307
+          "text": "Sellers can't tell real human buyers from bot farms.",
+          "startFrame": 111,
+          "endFrame": 224
         },
         {
-          "text": "Buyers risk credential leaks and prompt-injection wallet drains.",
-          "startFrame": 307,
-          "endFrame": 480
+          "text": "Buyers can't trust AI with raw passwords or unlimited wallets.",
+          "startFrame": 224,
+          "endFrame": 359
         }
       ]
     },
@@ -114,27 +114,27 @@
       "act": 3,
       "beat": 1,
       "audioFile": "audio/act3_solution.wav",
-      "startFrame": 1364,
-      "durationFrames": 648,
-      "audioStartFrame": 10,
-      "speechFrames": 622,
-      "speechDurationSec": 20.743,
-      "totalDurationSec": 21.6,
+      "startFrame": 1162,
+      "durationFrames": 408,
+      "audioStartFrame": 9,
+      "speechFrames": 385,
+      "speechDurationSec": 12.833,
+      "totalDurationSec": 13.6,
       "captions": [
         {
-          "text": "Meet Mohar \u2014 built for NeuralNest Developer Desk on Celo Mainnet.",
-          "startFrame": 10,
-          "endFrame": 225
+          "text": "Meet Mohar \u2014 live on Celo Mainnet across Web & Android.",
+          "startFrame": 9,
+          "endFrame": 130
         },
         {
-          "text": "Unified Next.js Web App + Native 120 FPS Android Guardian.",
-          "startFrame": 225,
-          "endFrame": 415
+          "text": "1-per-human member pricing that bots and clones can't fake.",
+          "startFrame": 130,
+          "endFrame": 260
         },
         {
-          "text": "Self ZK seals, Agent Vault zero-secret checkout & Fingerprint 2FA.",
-          "startFrame": 415,
-          "endFrame": 633
+          "text": "Zero-secret checkout with instant phone fingerprint approval.",
+          "startFrame": 260,
+          "endFrame": 394
         }
       ]
     },
@@ -143,27 +143,27 @@
       "act": 4,
       "beat": 1,
       "audioFile": "audio/act4_how_it_works.wav",
-      "startFrame": 2012,
-      "durationFrames": 741,
-      "audioStartFrame": 10,
-      "speechFrames": 715,
-      "speechDurationSec": 23.835,
-      "totalDurationSec": 24.7,
+      "startFrame": 1570,
+      "durationFrames": 536,
+      "audioStartFrame": 9,
+      "speechFrames": 513,
+      "speechDurationSec": 17.089,
+      "totalDurationSec": 17.867,
       "captions": [
         {
-          "text": "Gemini 3.5 Flash-Lite scores every order across 5 live security guards.",
-          "startFrame": 10,
-          "endFrame": 255
+          "text": "Mohar's AI firewall checks every purchase across 5 live guards.",
+          "startFrame": 9,
+          "endFrame": 173
         },
         {
-          "text": "Safe orders execute in Agent Vault blackout mode + MOHAR-* license.",
-          "startFrame": 255,
-          "endFrame": 485
+          "text": "Safe orders finish via Agent Vault \u2014 zero passwords or cards exposed.",
+          "startFrame": 173,
+          "endFrame": 353
         },
         {
-          "text": "Prompt-injection threats pause (HTTP 202) for Android Fingerprint 2FA.",
-          "startFrame": 485,
-          "endFrame": 726
+          "text": "Suspicious orders freeze and pop a fingerprint prompt on Android.",
+          "startFrame": 353,
+          "endFrame": 522
         }
       ]
     },
@@ -172,27 +172,32 @@
       "act": 5,
       "beat": 1,
       "audioFile": "audio/act5_core_mechanism.wav",
-      "startFrame": 2753,
-      "durationFrames": 1288,
-      "audioStartFrame": 10,
-      "speechFrames": 1261,
-      "speechDurationSec": 42.018,
-      "totalDurationSec": 42.933,
+      "startFrame": 2106,
+      "durationFrames": 639,
+      "audioStartFrame": 9,
+      "speechFrames": 616,
+      "speechDurationSec": 20.55,
+      "totalDurationSec": 21.3,
       "captions": [
         {
-          "text": "Self Agent ID: #289 settles $0.002 USDC \u00b7 bots 403 \u00b7 sibling #291 429.",
-          "startFrame": 10,
-          "endFrame": 427
+          "text": "Self Agent ID: 1 unique human per deal \u2014 bots & clones stopped.",
+          "startFrame": 9,
+          "endFrame": 161
         },
         {
-          "text": "Agent Vault: HN blackout login, price_over_max cap & $0.005 usebuy.ai TX.",
-          "startFrame": 427,
-          "endFrame": 861
+          "text": "Agent Vault: zero-secret logins, strict caps & live Celo payments.",
+          "startFrame": 161,
+          "endFrame": 320
         },
         {
-          "text": "Android 120 FPS BiometricPrompt + ERC-8004 #10307 + 2 bps Textile FX.",
-          "startFrame": 861,
-          "endFrame": 1271
+          "text": "Android Guardian: hardware fingerprint approval & 1-tap freeze.",
+          "startFrame": 320,
+          "endFrame": 471
+        },
+        {
+          "text": "Celo Mainnet: gasless stablecoin payments & 2 bps local rebates.",
+          "startFrame": 471,
+          "endFrame": 625
         }
       ]
     },
@@ -201,27 +206,22 @@
       "act": 6,
       "beat": 1,
       "audioFile": "audio/act6_architecture.wav",
-      "startFrame": 4041,
-      "durationFrames": 629,
-      "audioStartFrame": 10,
-      "speechFrames": 604,
-      "speechDurationSec": 20.139,
-      "totalDurationSec": 20.967,
+      "startFrame": 2745,
+      "durationFrames": 345,
+      "audioStartFrame": 9,
+      "speechFrames": 324,
+      "speechDurationSec": 10.8,
+      "totalDurationSec": 11.5,
       "captions": [
         {
-          "text": "Layer 1: Next.js 16 Web App + Native 120 FPS Kotlin Android App.",
-          "startFrame": 10,
-          "endFrame": 212
+          "text": "Web Storefront + Native Android App + AI Firewall + Celo Mainnet.",
+          "startFrame": 9,
+          "endFrame": 180
         },
         {
-          "text": "Layer 2: Hono API, Self Gate, Agent Vault, Gemini AI & MCP Server.",
-          "startFrame": 212,
-          "endFrame": 420
-        },
-        {
-          "text": "Layer 3: 4 Celo Mainnet TXs \u00b7 14 offline tests \u00b7 0 prod vulns.",
-          "startFrame": 420,
-          "endFrame": 615
+          "text": "Synchronized in real time and verifiable with one command.",
+          "startFrame": 180,
+          "endFrame": 333
         }
       ]
     },
@@ -230,17 +230,22 @@
       "act": 6,
       "beat": 2,
       "audioFile": "audio/act6_live_demo.wav",
-      "startFrame": 4670,
-      "durationFrames": 229,
+      "startFrame": 3090,
+      "durationFrames": 255,
       "audioStartFrame": 8,
-      "speechFrames": 196,
-      "speechDurationSec": 6.528,
-      "totalDurationSec": 7.633,
+      "speechFrames": 226,
+      "speechDurationSec": 7.524,
+      "totalDurationSec": 8.5,
       "captions": [
         {
-          "text": "Now let's watch all 4 live Celo Mainnet workflows in action.",
+          "text": "Zero leaked passwords. Zero bot farms. Zero surprise charges.",
           "startFrame": 8,
-          "endFrame": 203
+          "endFrame": 140
+        },
+        {
+          "text": "Now let's watch Mohar live on Celo Mainnet.",
+          "startFrame": 140,
+          "endFrame": 233
         }
       ]
     }

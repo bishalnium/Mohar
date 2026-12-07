@@ -1,87 +1,91 @@
 1
-00:00:00,350 --> 00:00:06,369
-Why can't an indie studio offer a 67% regional discount online?
+00:00:00,300 --> 00:00:03,790
+Why do online stores block AI shopping agents?
 
 2
-00:00:06,369 --> 00:00:12,770
-Bot farms spin up thousands of wallets and drain promos in seconds.
+00:00:03,790 --> 00:00:09,480
+Bot farms spin up thousands of fake wallets and drain discounts in seconds.
 
 3
-00:00:13,483 --> 00:00:18,203
-How can an AI procurement agent sign in and pay across the web
+00:00:10,150 --> 00:00:13,466
+And why are people afraid to let AI shop for them?
 
 4
-00:00:18,203 --> 00:00:22,389
-without ever seeing your password, card, or wallet key?
+00:00:13,466 --> 00:00:18,772
+Giving an AI raw passwords or cards is one trick away from draining your wallet.
 
 5
-00:00:23,117 --> 00:00:26,624
-And what stops a prompt-injected checkout from draining your treasury
+00:00:19,450 --> 00:00:22,596
+What if one seal proved you're a real human
 
 6
-00:00:26,624 --> 00:00:28,454
-before you approve it on your phone?
+00:00:22,596 --> 00:00:25,889
+and protected every dollar your agent spends?
 
 7
-00:00:29,283 --> 00:00:33,782
-Agentic commerce breaks on both sides of checkout.
+00:00:26,600 --> 00:00:30,002
+AI commerce is stuck on both sides of checkout.
 
 8
-00:00:33,782 --> 00:00:39,180
-Sellers lose margins to sybil bot farms and 5% card FX fees.
+00:00:30,002 --> 00:00:33,765
+Sellers can't tell real human buyers from bot farms.
 
 9
-00:00:39,180 --> 00:00:44,938
-Buyers risk credential leaks and prompt-injection wallet drains.
+00:00:33,765 --> 00:00:38,252
+Buyers can't trust AI with raw passwords or unlimited wallets.
 
 10
-00:00:45,817 --> 00:00:52,951
-Meet Mohar — built for NeuralNest Developer Desk on Celo Mainnet.
+00:00:39,033 --> 00:00:43,067
+Meet Mohar — live on Celo Mainnet across Web & Android.
 
 11
-00:00:52,951 --> 00:00:59,316
-Unified Next.js Web App + Native 120 FPS Android Guardian.
+00:00:43,067 --> 00:00:47,393
+1-per-human member pricing that bots and clones can't fake.
 
 12
-00:00:59,316 --> 00:01:06,560
-Self ZK seals, Agent Vault zero-secret checkout & Fingerprint 2FA.
+00:00:47,393 --> 00:00:51,867
+Zero-secret checkout with instant phone fingerprint approval.
 
 13
-00:01:07,417 --> 00:01:15,553
-Gemini 3.5 Flash-Lite scores every order across 5 live security guards.
+00:00:52,633 --> 00:00:58,098
+Mohar's AI firewall checks every purchase across 5 live guards.
 
 14
-00:01:15,553 --> 00:01:23,230
-Safe orders execute in Agent Vault blackout mode + MOHAR-* license.
+00:00:58,098 --> 00:01:04,084
+Safe orders finish via Agent Vault — zero passwords or cards exposed.
 
 15
-00:01:23,230 --> 00:01:31,252
-Prompt-injection threats pause (HTTP 202) for Android Fingerprint 2FA.
+00:01:04,084 --> 00:01:09,723
+Suspicious orders freeze and pop a fingerprint prompt on Android.
 
 16
-00:01:32,117 --> 00:01:45,990
-Self Agent ID: #289 settles $0.002 USDC · bots 403 · sibling #291 429.
+00:01:10,500 --> 00:01:15,557
+Self Agent ID: 1 unique human per deal — bots & clones stopped.
 
 17
-00:01:45,990 --> 00:02:00,459
-Agent Vault: HN blackout login, price_over_max cap & $0.005 usebuy.ai TX.
+00:01:15,557 --> 00:01:20,855
+Agent Vault: zero-secret logins, strict caps & live Celo payments.
 
 18
-00:02:00,459 --> 00:02:14,134
-Android 120 FPS BiometricPrompt + ERC-8004 #10307 + 2 bps Textile FX.
+00:01:20,855 --> 00:01:25,912
+Android Guardian: hardware fingerprint approval & 1-tap freeze.
 
 19
-00:02:15,050 --> 00:02:21,763
-Layer 1: Next.js 16 Web App + Native 120 FPS Kotlin Android App.
+00:01:25,912 --> 00:01:31,050
+Celo Mainnet: gasless stablecoin payments & 2 bps local rebates.
 
 20
-00:02:21,763 --> 00:02:28,686
-Layer 2: Hono API, Self Gate, Agent Vault, Gemini AI & MCP Server.
+00:01:31,800 --> 00:01:37,507
+Web Storefront + Native Android App + AI Firewall + Celo Mainnet.
 
 21
-00:02:28,686 --> 00:02:35,189
-Layer 3: 4 Celo Mainnet TXs · 14 offline tests · 0 prod vulns.
+00:01:37,507 --> 00:01:42,600
+Synchronized in real time and verifiable with one command.
 
 22
-00:02:35,917 --> 00:02:42,444
-Now let's watch all 4 live Celo Mainnet workflows in action.
+00:01:43,250 --> 00:01:47,663
+Zero leaked passwords. Zero bot farms. Zero surprise charges.
+
+23
+00:01:47,663 --> 00:01:50,774
+Now let's watch Mohar live on Celo Mainnet.
