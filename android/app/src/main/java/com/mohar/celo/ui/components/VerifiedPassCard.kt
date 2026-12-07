@@ -1,25 +1,34 @@
 package com.mohar.celo.ui.components
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -27,21 +36,48 @@ import androidx.compose.ui.unit.sp
 import com.mohar.celo.data.CeloBalances
 import com.mohar.celo.ui.theme.MoharColors
 
-private val PassCardShape = RoundedCornerShape(24.dp)
-private val MiniCardShape = RoundedCornerShape(14.dp)
-private val FooterBarShape = RoundedCornerShape(12.dp)
+private val MetalCardShape = RoundedCornerShape(22.dp)
+private val ChipShape = RoundedCornerShape(6.dp)
+private val FooterBarShape = RoundedCornerShape(14.dp)
 
-// Hoisted brushes (0 per-recomposition allocations) — uniform smoked-emerald Liquid Glass
-private val PassCardBgBrush = Brush.linearGradient(
+// Hoisted brushed obsidian-titanium metallic gradients (0 per-recomposition allocations)
+private val MetalRimBrush = Brush.linearGradient(
     colors = listOf(
-        Color(0x88102820),
-        Color(0x70081411),
-        Color(0x84162316),
+        Color(0x66FFFFFF),
+        Color(0x55D4A853),
+        Color(0x4434D399),
+    )
+)
+
+private val MetalSurfaceBrush = Brush.linearGradient(
+    colors = listOf(
+        Color(0xFF182228),
+        Color(0xFF0B1015),
+        Color(0xFF0D1916),
+    )
+)
+
+private val SpecularSheenBrush = Brush.linearGradient(
+    colors = listOf(
+        Color.Transparent,
+        Color(0x16FFFFFF),
+        Color(0x18D4A853),
+        Color.Transparent,
+    )
+)
+
+private val GoldChipBrush = Brush.linearGradient(
+    colors = listOf(
+        Color(0xFFF3D899),
+        Color(0xFFC9993E),
+        Color(0xFF8E6822),
     )
 )
 
 /**
- * Native Liquid Glass obsidian-emerald Mohar Verified Pass card with AGSL 45° specular rim & press spring.
+ * Physical ISO/IEC 7810 ID-1 (1.586:1) Brushed Obsidian-Titanium Mohar Metal Card
+ * with drawn champagne-gold 6-pad EMV chip, contactless NFC arcs, embossed card number,
+ * and interlocking emerald-gold Celo network rings.
  */
 @Composable
 fun VerifiedPassCard(
@@ -53,178 +89,284 @@ fun VerifiedPassCard(
     liveQuoteText: String,
     onWalletTap: () -> Unit,
 ) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .liquidPressClickable(onClick = onWalletTap)
-            .moharGlassPanel(
-                cornerRadius = 24.dp,
-                tintColor = Color(0x66091713),
-                topRimColor = Color(0xB8FFFFFF),
-                bottomRimColor = Color(0x88D4A853),
-                strokeWidth = 1.4.dp,
-            )
-            .background(PassCardBgBrush)
-            .padding(20.dp),
+    val cardNumberText = if (connectedAddress != null && connectedAddress.length >= 10) {
+        val clean = connectedAddress.removePrefix("0x").uppercase()
+        "4222  0289  ${clean.take(4)}  ${clean.takeLast(4)}"
+    } else {
+        "4222  0289  1601  9680"
+    }
+
+    val balanceSubtitle = when {
+        connectedAddress != null && balances != null ->
+            "${balances.usdcFormatted} USDC · ${balances.celoFormatted} CELO"
+        connectedAddress != null ->
+            "SYNCING CELO MAINNET…"
+        else ->
+            "TAP TO CONNECT WALLET"
+    }
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+        // True 1.586:1 Physical Luxury Metal Card
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(1.586f)
+                .liquidPressClickable(onClick = onWalletTap)
+                .clip(MetalCardShape)
+                .background(MetalRimBrush)
+                .padding(1.3.dp)
+                .clip(RoundedCornerShape(20.7.dp))
+                .background(MetalSurfaceBrush),
+        ) {
+            // Micro-brushed grain, guilloché concentric rings & diagonal metallic reflection
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                // Horizontal brushed titanium grain
+                var y = 0f
+                while (y < size.height) {
+                    drawLine(
+                        color = Color(0x07FFFFFF),
+                        start = Offset(0f, y),
+                        end = Offset(size.width, y),
+                        strokeWidth = 1f,
+                    )
+                    y += 3.5f
+                }
+                // Delicate banknote guilloché concentric arcs on right half
+                val center = Offset(size.width * 0.86f, size.height * 0.56f)
+                for (i in 0..6) {
+                    val radius = size.height * (0.24f + i * 0.11f)
+                    drawCircle(
+                        color = if (i % 2 == 0) Color(0x1E34D399) else Color(0x1AD4A853),
+                        radius = radius,
+                        center = center,
+                        style = Stroke(width = 1.2f),
+                    )
+                }
+            }
+
+            // Soft diagonal specular glint
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(SpecularSheenBrush),
+            )
+
+            // Physical Card Content Hierarchy
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 20.dp, vertical = 18.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    MoharSealMark(sizeDp = 26)
-                    Spacer(modifier = Modifier.width(8.dp))
+                // Row 1: Brand Mark + Contactless NFC + Active Pill
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        MoharSealMark(sizeDp = 24)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "MOHAR",
+                            color = MoharColors.TextPrimary,
+                            fontFamily = FontFamily.SansSerif,
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 15.sp,
+                            letterSpacing = 1.2.sp,
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "METAL",
+                            color = Color(0x99CBD5D2),
+                            fontFamily = FontFamily.Monospace,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 9.sp,
+                            letterSpacing = 1.5.sp,
+                        )
+                    }
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        // Contactless NFC arcs
+                        Canvas(modifier = Modifier.size(16.dp)) {
+                            val stroke = Stroke(width = 1.6.dp.toPx())
+                            for (i in 0..2) {
+                                val r = size.width * (0.32f + i * 0.24f)
+                                drawArc(
+                                    color = Color(0xAAFFFFFF),
+                                    startAngle = -42f,
+                                    sweepAngle = 84f,
+                                    useCenter = false,
+                                    topLeft = Offset(size.width * 0.12f - r * 0.25f, (size.height - r) / 2f),
+                                    size = Size(r, r),
+                                    style = stroke,
+                                )
+                            }
+                        }
+                        StatusPill(
+                            text = if (agentPaused) "PAUSED" else "ACTIVE",
+                            tone = if (agentPaused) "red" else "green",
+                        )
+                    }
+                }
+
+                // Row 2: Authentic Champagne-Gold 6-Pad EMV Chip + Vault Seal
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .width(44.dp)
+                            .height(32.dp)
+                            .clip(ChipShape)
+                            .background(GoldChipBrush)
+                            .border(0.9.dp, Color(0xBBF3D792), ChipShape),
+                    ) {
+                        Canvas(modifier = Modifier.fillMaxSize()) {
+                            val line = Color(0xAA5A3F11)
+                            val sw = 1.dp.toPx()
+                            drawRoundRect(
+                                color = line,
+                                topLeft = Offset(size.width * 0.32f, size.height * 0.22f),
+                                size = Size(size.width * 0.36f, size.height * 0.56f),
+                                cornerRadius = CornerRadius(3.dp.toPx(), 3.dp.toPx()),
+                                style = Stroke(width = sw),
+                            )
+                            drawLine(line, Offset(0f, size.height * 0.35f), Offset(size.width * 0.32f, size.height * 0.35f), sw)
+                            drawLine(line, Offset(0f, size.height * 0.65f), Offset(size.width * 0.32f, size.height * 0.65f), sw)
+                            drawLine(line, Offset(size.width * 0.68f, size.height * 0.35f), Offset(size.width, size.height * 0.35f), sw)
+                            drawLine(line, Offset(size.width * 0.68f, size.height * 0.65f), Offset(size.width, size.height * 0.65f), sw)
+                            drawLine(line, Offset(size.width * 0.5f, 0f), Offset(size.width * 0.5f, size.height * 0.22f), sw)
+                            drawLine(line, Offset(size.width * 0.5f, size.height * 0.78f), Offset(size.width * 0.5f, size.height), sw)
+                        }
+                    }
+
                     Text(
-                        text = "MOHAR PASS",
-                        color = MoharColors.TextPrimary,
+                        text = if (vaultSite.isNotBlank()) "ZERO-SECRET VAULT" else "SELF ZK SEAL",
+                        color = Color(0xCC34D399),
                         fontFamily = FontFamily.Monospace,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 9.5.sp,
                         letterSpacing = 1.4.sp,
                     )
                 }
-                StatusPill(
-                    text = if (agentPaused) "AGENT PAUSED" else "PASS ACTIVE",
-                    tone = if (agentPaused) "red" else "green",
-                )
-            }
 
-            // Live On-Chain Celo Balances or Connect Prompt
-            Column {
+                // Row 3: Embossed 4-Group Spaced Card Number
                 Text(
-                    text = if (connectedAddress != null) "LIVE ON-CHAIN CELO BALANCE" else "ZK HUMAN-VERIFIED COMMERCE",
-                    color = MoharColors.TextMuted,
+                    text = cardNumberText,
+                    color = Color(0xFFF0F6F4),
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 10.sp,
-                    letterSpacing = 1.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 18.sp,
+                    letterSpacing = 2.4.sp,
+                    maxLines = 1,
                 )
-                Spacer(modifier = Modifier.height(4.dp))
-                if (connectedAddress != null && balances != null) {
-                    Row(verticalAlignment = Alignment.Bottom) {
+
+                // Row 4: Classic Cardholder + Daily Cap + Overlapping Network Rings
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.Bottom,
+                ) {
+                    Column(modifier = Modifier.weight(1.4f)) {
                         Text(
-                            text = "${balances.usdcFormatted} USDC",
+                            text = "CARDHOLDER · SELF #289",
+                            color = Color(0xFF8A9994),
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = 8.sp,
+                            letterSpacing = 1.2.sp,
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = balanceSubtitle,
                             color = MoharColors.TextPrimary,
                             fontFamily = FontFamily.Monospace,
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 26.sp,
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Text(
-                            text = "${balances.celoFormatted} CELO",
-                            color = MoharColors.MintBright,
-                            fontFamily = FontFamily.Monospace,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 13.sp,
-                            modifier = Modifier.padding(bottom = 3.dp),
-                        )
-                    }
-                } else {
-                    Text(
-                        text = if (connectedAddress != null) "Syncing Celo RPC…" else "Tap to connect Celo wallet",
-                        color = MoharColors.TextPrimary,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 20.sp,
-                    )
-                }
-            }
-
-            // Vault + Treasury Mini Cards
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(MiniCardShape)
-                        .background(Color(0x58000000))
-                        .border(1.dp, MoharColors.CardBorder, MiniCardShape)
-                        .padding(12.dp),
-                ) {
-                    Column {
-                        Text(
-                            text = "VAULT ENCLAVE",
-                            color = MoharColors.TextMuted,
-                            fontFamily = FontFamily.Monospace,
-                            fontSize = 9.sp,
-                        )
-                        Spacer(modifier = Modifier.height(3.dp))
-                        Text(
-                            text = "Blackout Active",
-                            color = MoharColors.MintBright,
                             fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp,
-                        )
-                        Text(
-                            text = vaultSite,
-                            color = MoharColors.TextMuted,
-                            fontFamily = FontFamily.Monospace,
-                            fontSize = 10.sp,
+                            fontSize = 11.sp,
                             maxLines = 1,
                         )
                     }
-                }
 
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(MiniCardShape)
-                        .background(Color(0x58000000))
-                        .border(1.dp, MoharColors.CardBorder, MiniCardShape)
-                        .padding(12.dp),
-                ) {
-                    Column {
+                    Column(modifier = Modifier.padding(horizontal = 8.dp)) {
                         Text(
-                            text = "TREASURY CAP",
-                            color = MoharColors.TextMuted,
+                            text = "DAILY CAP",
+                            color = Color(0xFF8A9994),
                             fontFamily = FontFamily.Monospace,
-                            fontSize = 9.sp,
+                            fontSize = 8.sp,
+                            letterSpacing = 1.2.sp,
                         )
-                        Spacer(modifier = Modifier.height(3.dp))
+                        Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "$$dailyCapUsd / day",
+                            text = "$$dailyCapUsd",
                             color = MoharColors.GoldBright,
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
                         )
+                    }
+
+                    // Dual Overlapping Emerald-Gold Holographic Rings
+                    Column(horizontalAlignment = Alignment.End) {
+                        Box(modifier = Modifier.width(34.dp).height(20.dp)) {
+                            Box(
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xCC34D399)),
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .offset(x = 12.dp)
+                                    .size(20.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xCCD4A853)),
+                            )
+                        }
                         Text(
-                            text = "1-tx revoke ready",
-                            color = MoharColors.TextMuted,
+                            text = "CELO",
+                            color = Color(0xFF8A9994),
                             fontFamily = FontFamily.Monospace,
-                            fontSize = 10.sp,
-                            maxLines = 1,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 7.5.sp,
+                            letterSpacing = 1.4.sp,
                         )
                     }
                 }
             }
+        }
 
-            // Instant FX Footer Bar
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(FooterBarShape)
-                    .background(Color(0x2210B981))
-                    .border(1.dp, Color(0x4434D399), FooterBarShape)
-                    .padding(horizontal = 12.dp, vertical = 9.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "Live Textile FX (2 bps)",
-                    color = MoharColors.TextSecondary,
-                    fontSize = 11.sp,
-                )
-                Text(
-                    text = liveQuoteText,
-                    color = MoharColors.TextPrimary,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp,
-                )
-            }
+        // Sleek Floating Live FX Strip Beneath the Physical Card
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(FooterBarShape)
+                .background(Color(0xCC0B1115))
+                .border(1.dp, Color(0x3334D399), FooterBarShape)
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "Live Textile FX · 2 bps",
+                color = MoharColors.TextSecondary,
+                fontFamily = FontFamily.Monospace,
+                fontSize = 10.5.sp,
+            )
+            Text(
+                text = liveQuoteText,
+                color = MoharColors.MintBright,
+                fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.Bold,
+                fontSize = 11.5.sp,
+            )
         }
     }
 }

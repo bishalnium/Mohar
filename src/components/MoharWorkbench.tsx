@@ -236,96 +236,212 @@ export function MoharWorkbench({
           </div>
         </div>
 
-        {/* Right: Interactive 3D TiltedCard "Mohar Verified Settlement Pass" */}
+        {/* Right: Interactive 3D Physical Luxury Metal Card ("Mohar Pass") */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="min-w-0 lg:col-span-5"
+          className="min-w-0 space-y-3.5 lg:col-span-5"
         >
-          <TiltedCard maxTilt={7}>
-            <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-gradient-to-br from-[#10191E] via-[#0B1115] to-[#0A1412] p-6 shadow-[0_28px_80px_rgba(0,0,0,0.65)]">
-              {/* Subtle metallic light beams inside card */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-emerald-500/20 blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-20 -left-12 h-48 w-48 rounded-full bg-[#D4A853]/15 blur-3xl"
-              />
-
-              <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-4">
-                <MoharLogo size={30} />
-                <StampBadge label="PASS ACTIVE" tone="green" />
-              </div>
-
-              <div className="relative z-10 mt-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-[#7F8F8A]">
-                      Verified Identity Proof
-                    </p>
-                    <p className="mt-1 font-mono text-sm font-semibold text-white">
-                      <DecryptedText text={liveIdentityLabel} speed={34} />
-                    </p>
-                  </div>
-                  <div className="h-9 w-12 rounded-lg border border-[#D4A853]/45 bg-gradient-to-br from-[#D4A853]/30 to-[#D4A853]/5 p-1.5">
-                    <div className="h-full w-full rounded-sm border border-[#D4A853]/40" />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 pt-1">
-                  <div className="rounded-xl border border-white/[0.07] bg-black/30 p-3">
-                    <p className="font-mono text-[10px] uppercase text-[#7F8F8A]">Credential Vault</p>
-                    <p className="mt-1 text-xs font-semibold text-emerald-300">
-                      {initialVaultProof.redactionMode === "blackout"
-                        ? "Blackout Enclave"
-                        : "Protected"}
-                    </p>
-                    <p className="mt-0.5 truncate font-mono text-[10px] text-[#7F8F8A]">
-                      {displayVaultSite}
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl border border-white/[0.07] bg-black/30 p-3">
-                    <p className="font-mono text-[10px] uppercase text-[#7F8F8A]">Treasury Cap</p>
-                    <p className="mt-1 font-mono text-xs font-semibold text-[#E8C67D]">
-                      ${initialAltanaProof.dailySpendCapUsd} / day
-                    </p>
-                    <p className="mt-0.5 truncate font-mono text-[10px] text-[#7F8F8A]">
-                      1-tx revoke ready
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-emerald-400/20 bg-emerald-500/[0.06] p-3.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#98A6A2]">Instant Rebate Quote</span>
-                    <span className="font-mono text-[10px] uppercase text-emerald-300">
-                      Live · {quote.corridor}
-                    </span>
-                  </div>
-                  <div className="mt-1.5 flex items-baseline justify-between">
-                    <span className="font-mono text-xs text-[#7F8F8A]">{sellAmount} USD₮ →</span>
-                    <span className="font-mono text-lg font-bold text-white">
-                      <CountUp value={parsedReceive} decimals={4} suffix={` ${quote.corridor}`} />
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="relative z-10 mt-5 flex items-center justify-between border-t border-white/[0.07] pt-3.5 font-mono text-[11px] text-[#7F8F8A]">
-                <span>Settled receipts: {receipts.length}</span>
-                <Link
-                  href="/proof"
-                  className="text-emerald-300 transition hover:text-emerald-200"
+          <TiltedCard maxTilt={9}>
+            {/* Chamfered Metallic Rim (ISO/IEC 7810 ID-1 Credit Card Ratio 1.586:1) */}
+            <div className="mx-auto w-full max-w-[468px] rounded-[23px] bg-gradient-to-br from-white/35 via-[#D4A853]/35 to-emerald-400/25 p-[1.5px] shadow-[0_32px_90px_rgba(0,0,0,0.78),0_0_55px_rgba(16,185,129,0.14)]">
+              <div className="relative aspect-[1.586/1] w-full overflow-hidden rounded-[21.5px] bg-[linear-gradient(135deg,#182228_0%,#0B1015_46%,#0C1714_100%)] p-5 sm:p-6">
+                {/* Brushed titanium horizontal micro-grain */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-75"
+                  style={{
+                    backgroundImage:
+                      "repeating-linear-gradient(0deg, rgba(255,255,255,0.022) 0px, rgba(255,255,255,0.022) 1px, transparent 1px, transparent 3px)",
+                  }}
+                />
+                {/* Diagonal studio specular reflection */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(118deg,transparent_18%,rgba(255,255,255,0.085)_44%,rgba(212,168,83,0.10)_51%,transparent_72%)]"
+                />
+                {/* Subtle ambient metallic edge glow */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-emerald-400/20 blur-3xl"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-[#D4A853]/18 blur-3xl"
+                />
+                {/* Precision etched banknote guilloché arcs on right side */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 320 200"
+                  fill="none"
+                  className="pointer-events-none absolute -right-8 top-0 h-full w-[70%] opacity-30"
                 >
-                  View audit trail →
-                </Link>
+                  {[48, 66, 84, 102, 120, 138, 156].map((r, i) => (
+                    <circle
+                      key={r}
+                      cx="245"
+                      cy="108"
+                      r={r}
+                      stroke={i % 2 === 0 ? "#34D399" : "#D4A853"}
+                      strokeWidth="0.7"
+                      strokeOpacity={0.55 - i * 0.05}
+                    />
+                  ))}
+                </svg>
+
+                {/* True Physical Card Internal Grid */}
+                <div className="relative z-10 flex h-full flex-col justify-between">
+                  {/* Top Row: Brand Mark + Contactless NFC & Status */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <MoharLogo size={24} />
+                      <span className="hidden rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-[#CBD5D2] sm:inline-block">
+                        METAL
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      {/* Contactless NFC Icon */}
+                      <svg
+                        aria-hidden="true"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="text-white/65"
+                      >
+                        <path
+                          d="M8.5 8.5a5 5 0 0 1 0 7"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="M11.8 6a8.5 8.5 0 0 1 0 12"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="M15.2 3.5a12 12 0 0 1 0 17"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-300">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                        ACTIVE
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Upper-Mid Row: Authentic Brushed Champagne-Gold 6-Pad EMV Smart Chip */}
+                  <div className="flex items-center justify-between">
+                    <div className="relative h-[34px] w-[46px] overflow-hidden rounded-[7px] border border-[#F3D792]/75 bg-[linear-gradient(135deg,#F3D899_0%,#C9993E_48%,#8E6822_100%)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_2px_8px_rgba(0,0,0,0.45)]">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 46 34"
+                        fill="none"
+                        className="h-full w-full"
+                      >
+                        <rect
+                          x="15"
+                          y="8"
+                          width="16"
+                          height="18"
+                          rx="3"
+                          stroke="#5A3F11"
+                          strokeWidth="1.1"
+                          strokeOpacity="0.72"
+                        />
+                        <line x1="0" y1="12" x2="15" y2="12" stroke="#5A3F11" strokeWidth="1" strokeOpacity="0.65" />
+                        <line x1="0" y1="22" x2="15" y2="22" stroke="#5A3F11" strokeWidth="1" strokeOpacity="0.65" />
+                        <line x1="31" y1="12" x2="46" y2="12" stroke="#5A3F11" strokeWidth="1" strokeOpacity="0.65" />
+                        <line x1="31" y1="22" x2="46" y2="22" stroke="#5A3F11" strokeWidth="1" strokeOpacity="0.65" />
+                        <line x1="23" y1="0" x2="23" y2="8" stroke="#5A3F11" strokeWidth="1" strokeOpacity="0.65" />
+                        <line x1="23" y1="26" x2="23" y2="34" stroke="#5A3F11" strokeWidth="1" strokeOpacity="0.65" />
+                      </svg>
+                    </div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-300/85">
+                      {initialVaultProof.redactionMode === "blackout"
+                        ? "ZERO-SECRET VAULT"
+                        : "VAULT PROTECTED"}
+                    </span>
+                  </div>
+
+                  {/* Center Embossed 4-Group Card Number */}
+                  <div>
+                    <p
+                      className="font-mono text-[17px] font-semibold tracking-[0.18em] text-[#EEF4F2] sm:text-[21px]"
+                      style={{
+                        textShadow:
+                          "0 1.5px 2px rgba(0,0,0,0.88), 0 -0.5px 0 rgba(255,255,255,0.3)",
+                      }}
+                    >
+                      <DecryptedText
+                        text={
+                          liveIdentityLabel.includes("1601")
+                            ? "4222  0289  1601  9680"
+                            : `4222  0289  ${liveIdentityLabel.slice(0, 4)}  ${liveIdentityLabel.slice(-4)}`
+                        }
+                        speed={28}
+                      />
+                    </p>
+                  </div>
+
+                  {/* Bottom Classic Cardholder Strip + Interlocking Network Rings */}
+                  <div className="flex items-end justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-[#8A9994]">
+                        CARDHOLDER · SELF ZK
+                      </p>
+                      <p className="mt-0.5 truncate font-mono text-xs font-semibold uppercase tracking-[0.1em] text-white sm:text-[13px]">
+                        VERIFIED HUMAN #289
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-[#8A9994]">
+                        DAILY CAP
+                      </p>
+                      <p className="mt-0.5 font-mono text-xs font-bold text-[#F0CF89] sm:text-[13px]">
+                        ${initialAltanaProof.dailySpendCapUsd}
+                      </p>
+                    </div>
+
+                    {/* Iconic Interlocking Dual-Ring Network Emblem */}
+                    <div className="flex flex-col items-end">
+                      <div className="flex items-center">
+                        <span className="h-6 w-6 rounded-full bg-emerald-400/85 mix-blend-screen shadow-[0_0_12px_rgba(52,211,153,0.45)]" />
+                        <span className="-ml-2.5 h-6 w-6 rounded-full bg-[#D4A853]/85 mix-blend-screen shadow-[0_0_12px_rgba(212,168,83,0.45)]" />
+                      </div>
+                      <span className="mt-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.2em] text-[#98A6A2]">
+                        CELO
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </TiltedCard>
+
+          {/* Sleek Floating Live Telemetry Strip Beneath the Physical Card */}
+          <div className="mx-auto flex w-full max-w-[468px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/[0.1] bg-[#0B1115]/85 px-4 py-2.5 backdrop-blur-md">
+            <div className="flex items-center gap-2 font-mono text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="text-[#8A9994]">{sellAmount} USD₮ →</span>
+              <span className="font-bold text-white">
+                <CountUp value={parsedReceive} decimals={2} suffix={` ${quote.corridor}`} />
+              </span>
+            </div>
+            <Link
+              href="/proof"
+              className="font-mono text-[11px] font-semibold text-emerald-300 transition hover:text-emerald-200"
+            >
+              {receipts.length} receipts · Audit trail →
+            </Link>
+          </div>
         </motion.div>
       </section>
 

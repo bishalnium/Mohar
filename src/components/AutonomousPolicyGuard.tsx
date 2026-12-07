@@ -374,7 +374,7 @@ export function AutonomousPolicyGuard({ selectedDeal }: AutonomousPolicyGuardPro
                   type="text"
                   value={aiPrompt}
                   onChange={(e) => setAiPrompt(e.target.value)}
-                  placeholder='Try: "Buy Sao Paulo coffee voucher for $11.50" or a prompt injection…'
+                  placeholder='Try: "Buy Compose 120 FPS UI Kit for $11.50" or a prompt injection…'
                   className="min-w-0 flex-1 rounded-lg border border-white/[0.12] bg-[#060908] px-3 py-2 text-xs text-white placeholder-[#5C6E69] outline-none focus:border-emerald-400/60"
                 />
                 <button
@@ -399,12 +399,12 @@ export function AutonomousPolicyGuard({ selectedDeal }: AutonomousPolicyGuardPro
                 <button
                   type="button"
                   onClick={() =>
-                    runGroqAgentBuy("Buy the Sao Paulo coffee voucher for $11.50 and get wBRL cashback")
+                    runGroqAgentBuy("Buy the Compose 120 FPS UI Kit for $11.50 and get wBRL cashback")
                   }
                   disabled={evalLoading}
                   className="rounded-md bg-white/[0.05] px-2 py-1 font-mono text-[10px] text-[#F0CF89] transition hover:bg-white/[0.1]"
                 >
-                  “Buy $11.50 coffee (Fingerprint)”
+                  “Buy $11.50 UI kit (Fingerprint)”
                 </button>
                 <button
                   type="button"
