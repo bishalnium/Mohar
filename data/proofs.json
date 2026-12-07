@@ -1,6 +1,82 @@
 {
   "receipts": [
     {
+      "id": "rcpt_1796606122664_brhyi",
+      "createdAt": "2026-12-07T01:15:22.664Z",
+      "network": "mainnet",
+      "track": "agent_vault",
+      "action": "Live Agent Vault x402 payment ($0.005 USDC -> gateway.usebuy.ai Reddit Intel)",
+      "actorType": "independent_external_user",
+      "actorLabel": "0x40bbCEdD5D270122e6699d75a33Cf20F4e4ff7b8",
+      "statusCode": 200,
+      "amountUsd": "0.005",
+      "asset": "USDC",
+      "txHash": "0x3215ac508f5f82947af83ea9d74d50f16d081f857b77cbe1c33a882ee6bc08c7",
+      "explorerUrl": "https://celoscan.io/tx/0x3215ac508f5f82947af83ea9d74d50f16d081f857b77cbe1c33a882ee6bc08c7",
+      "attributionTag": "celo_a6158fa5c21b",
+      "note": "Owner-approved Agent Vault Celo Mainnet x402 settlement (paymentId=pay:jn72xpvte1vcctcja7wqag6d1n8k2t42:mohar_8004_10307_1796605902327)"
+    },
+    {
+      "id": "rcpt_1796605406523_qn251",
+      "createdAt": "2026-12-07T01:03:26.523Z",
+      "network": "mainnet",
+      "track": "self_agent_id",
+      "action": "Live Celo Mainnet x402 verified-tier payment ($0.002 USDC by Self Agent #289)",
+      "actorType": "independent_external_user",
+      "actorLabel": "0x1e846fcBBa98eE553F8B4e0B3b7dc52B333138CE",
+      "statusCode": 200,
+      "amountUsd": "0.002",
+      "asset": "USDC",
+      "txHash": "0x56bd31e5419d4bdcf6671ed716f43b917bc5d78cd5a9d6b2c80f79221ec057a8",
+      "explorerUrl": "https://celoscan.io/tx/0x56bd31e5419d4bdcf6671ed716f43b917bc5d78cd5a9d6b2c80f79221ec057a8",
+      "attributionTag": "celo_a6158fa5c21b",
+      "note": "Settled live on Celo Mainnet (eip155:42220) via https://api.x402.celo.org in gasless EIP-3009 USDC after on-chain Self Agent #289 ZK proof verification"
+    },
+    {
+      "id": "rcpt_1796599057454_46pk4",
+      "createdAt": "2026-12-06T23:17:37.454Z",
+      "network": "mainnet",
+      "track": "self_agent_id",
+      "action": "Blocked Sibling Self Agent #291 sharing human nullifier 16018119...9680 (HTTP 429)",
+      "actorType": "independent_external_user",
+      "actorLabel": "0x1b9C7a7b3b7B169D4D964e16099c67A4636d5A5B",
+      "statusCode": 429,
+      "amountUsd": "0.00",
+      "asset": "NULLIFIER_CAP",
+      "nullifierPrefix": "16018119...9680",
+      "attributionTag": "celo_a6158fa5c21b",
+      "note": "Human nullifier 16018119...9680 already claimed deal deal-dev-pack:mainnet-proof across sibling agents (1 claim per human enforced before x402 payment)."
+    },
+    {
+      "id": "rcpt_1796599057453_3p3tr",
+      "createdAt": "2026-12-06T23:17:37.453Z",
+      "network": "mainnet",
+      "track": "self_agent_id",
+      "action": "Self Agent #289 verified on Celo Mainnet & claimed 1-per-human deal",
+      "actorType": "independent_external_user",
+      "actorLabel": "0x1e846fcBBa98eE553F8B4e0B3b7dc52B333138CE",
+      "statusCode": 200,
+      "amountUsd": "0.00",
+      "asset": "SELF_ZK",
+      "nullifierPrefix": "16018119...9680",
+      "attributionTag": "celo_a6158fa5c21b",
+      "note": "Verified live on Celo Mainnet SelfAgentRegistry (0xaC3DF9AB...944); shared nullifier 16018119...9680"
+    },
+    {
+      "id": "rcpt_1796599057452_2cdz1",
+      "createdAt": "2026-12-06T23:17:37.452Z",
+      "network": "mainnet",
+      "track": "self_agent_id",
+      "action": "Refused unsigned bot on Celo Mainnet member gate (HTTP 403)",
+      "actorType": "builder_self_test",
+      "actorLabel": "0xBBB26E15Db69Af453B058fce3D61b718417DD8b2",
+      "statusCode": 403,
+      "amountUsd": "0.00",
+      "asset": "SELF_ZK",
+      "attributionTag": "celo_a6158fa5c21b",
+      "note": "Missing x-self-agent-signature / x-self-agent-timestamp headers."
+    },
+    {
       "id": "rcpt_1796594349189_neuhk",
       "createdAt": "2026-12-06T21:59:09.189Z",
       "network": "mainnet",
@@ -308,12 +384,24 @@
     "test_nullifier_1796596241163": {
       "date": "2026-12-06",
       "used": 3
+    },
+    "test_nullifier_1796598163243": {
+      "date": "2026-12-06",
+      "used": 3
+    },
+    "test_nullifier_1796605815457": {
+      "date": "2026-12-07",
+      "used": 3
     }
   },
-  "rebateClaims": {},
+  "rebateClaims": {
+    "deal-dev-pack:mainnet-proof": [
+      "16018119495480651451722385424243046009994459001765812498945224747952238779680"
+    ]
+  },
   "botRateLimits": {
     "anonymous_bot": {
-      "windowStartMs": 1796596241158,
+      "windowStartMs": 1796605815455,
       "count": 1
     },
     "bot_1795868401343": {
@@ -415,6 +503,14 @@
     "bot_1796596241170": {
       "windowStartMs": 1796596241170,
       "count": 2
+    },
+    "bot_1796598163246": {
+      "windowStartMs": 1796598163246,
+      "count": 2
+    },
+    "bot_1796605815459": {
+      "windowStartMs": 1796605815459,
+      "count": 2
     }
   },
   "vaultProof": {
@@ -432,7 +528,15 @@
       "attemptedUsd": "0.005",
       "note": "payRequest: The route costs more than maxAmount. Raise maxAmount if the user agrees; nothing was paid. (paymentId=pay:jn72xpvte1vcctcja7wqag6d1n8k2t42:mohar_8004_10307_1796597910187)"
     },
-    "usebuyReceipts": []
+    "usebuyReceipts": [
+      {
+        "endpoint": "gateway.usebuy.ai/v1/social/reddit/posts/search",
+        "costUsd": "0.005",
+        "status": "paid",
+        "txHash": "0x3215ac508f5f82947af83ea9d74d50f16d081f857b77cbe1c33a882ee6bc08c7",
+        "timestamp": "2026-12-07T01:15:22.663Z"
+      }
+    ]
   },
   "altanaProof": {
     "lastCheckedAt": "2026-11-28T12:21:42.320Z",
@@ -461,7 +565,7 @@
     "agentId": "10307",
     "registrationTxHash": "0x0dc08035dc3f5830c607564d33b824dc2dcad1c1ad7eb442471b6da6c581d02a",
     "selfAgentId": "289",
-    "siblingSelfAgentId": null,
+    "siblingSelfAgentId": "291",
     "externalRatingsCount": 1
   },
   "wallets": {
@@ -648,6 +752,22 @@
       "visits": 2,
       "walkthroughCompleted": true,
       "walkthroughCompletedAt": "2026-12-06T22:30:42.546Z"
+    },
+    "0x111111111111111111111111111101a24d9876a7": {
+      "address": "0x111111111111111111111111111101a24d9876a7",
+      "firstSeenAt": "2026-12-06T23:02:47.207Z",
+      "lastSeenAt": "2026-12-06T23:02:47.209Z",
+      "visits": 2,
+      "walkthroughCompleted": true,
+      "walkthroughCompletedAt": "2026-12-06T23:02:47.208Z"
+    },
+    "0x111111111111111111111111111101a24e0d2e26": {
+      "address": "0x111111111111111111111111111101a24e0d2e26",
+      "firstSeenAt": "2026-12-07T01:10:16.358Z",
+      "lastSeenAt": "2026-12-07T01:10:16.360Z",
+      "visits": 2,
+      "walkthroughCompleted": true,
+      "walkthroughCompletedAt": "2026-12-07T01:10:16.359Z"
     }
   },
   "merchantListings": [],

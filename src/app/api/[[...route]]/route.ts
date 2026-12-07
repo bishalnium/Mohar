@@ -252,6 +252,35 @@ app.get("/vault/status", async (c) => {
   return c.json({ catalog, proof: ledger.vaultProof });
 });
 
+app.post("/demo/vault-intel", async (c) => {
+  if (getSecurityPolicy().agentPaused) {
+    return jsonError(
+      "agent_paused_by_owner",
+      "Emergency kill-switch is active; Agent Vault wallet calls are paused (HTTP 423).",
+      423
+    );
+  }
+  const body = (await c.req.json().catch(() => ({}))) as {
+    mode?: "cap_breach" | "paid_intel";
+    query?: string;
+  };
+  const mode = body.mode || "cap_breach";
+  const query = (body.query || "celo").trim().slice(0, 80);
+  if (mode === "paid_intel" && process.env.ALLOW_MAINNET_SPEND !== "1") {
+    return jsonError(
+      "mainnet_spend_guarded",
+      "Live paid_intel requires ALLOW_MAINNET_SPEND=1 (use mode: cap_breach for zero-spend live Agent Vault cap verification).",
+      403
+    );
+  }
+  const { runVaultBuyCheck } = await import("@/lib/agent-vault");
+  const result = await runVaultBuyCheck({
+    query,
+    maxAmount: mode === "cap_breach" ? "0.001" : "0.01",
+  });
+  return c.json({ ok: result.outcome === "paid", mode, query, result });
+});
+
 app.get("/altana/status", async (c) => {
   const ledger = await readLedger();
   return c.json({ altanaProof: ledger.altanaProof });

@@ -1,0 +1,35 @@
+name: Mohar CI & Celo Mainnet Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Production dependency security audit
+        run: npm audit --omit=dev
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Offline unit & integration tests (zero keys)
+        run: npm test
+
+      - name: Zero-key public Celo Mainnet proof verification
+        run: npm run verify:mainnet

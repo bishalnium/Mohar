@@ -240,9 +240,24 @@ function mergeSeedMainnetProofs(dbLedger: LedgerData): LedgerData {
     .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""))
     .slice(0, 100);
 
+  const existingUsebuyHashes = new Set(
+    (dbLedger.vaultProof?.usebuyReceipts || []).map((u) => u.txHash).filter(Boolean)
+  );
+  const seedPaidUsebuy = (seed.vaultProof?.usebuyReceipts || []).filter(
+    (u) => u.status === "paid" && u.txHash && !existingUsebuyHashes.has(u.txHash)
+  );
+  const mergedVaultProof: VaultProofSnapshot = {
+    ...(dbLedger.vaultProof || seed.vaultProof),
+    limitBreachDemo: dbLedger.vaultProof?.limitBreachDemo?.triggered
+      ? dbLedger.vaultProof.limitBreachDemo
+      : seed.vaultProof?.limitBreachDemo || dbLedger.vaultProof?.limitBreachDemo,
+    usebuyReceipts: [...seedPaidUsebuy, ...(dbLedger.vaultProof?.usebuyReceipts || [])].slice(0, 20),
+  };
+
   return {
     ...dbLedger,
     receipts: mergedReceipts,
+    vaultProof: mergedVaultProof,
     erc8004: {
       agentId: dbLedger.erc8004?.agentId || seed.erc8004?.agentId || null,
       registrationTxHash:

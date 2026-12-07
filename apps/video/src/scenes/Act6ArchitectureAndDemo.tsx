@@ -31,7 +31,7 @@ const STACK_LAYERS = [
     chips: [
       "Hono API (src/app/api/[[...route]]/route.ts)",
       "Self Gate (self-gate.ts) · Agent Vault (agent-vault.ts)",
-      "Groq AI (groq-agent.ts · openai/gpt-oss-20b) · 5-Stage Policy (security.ts)",
+      "Gemini 3.5 Flash-Lite AI Firewall · 5-Stage Policy (security.ts)",
       "Textile FX v2 (textile.ts) · Stdio MCP Server (src/mcp/server.ts)",
     ],
   },
@@ -236,9 +236,9 @@ export const Act6LiveDemoSlate: React.FC<{ cues: CaptionCue[] }> = ({
           }}
         >
           {[
-            { label: "PLATFORMS", value: "Next.js Web App + 120 FPS Android APK" },
-            { label: "NETWORK", value: "Celo Sepolia (11142220) · Mainnet Ready" },
-            { label: "VERIFIER", value: "npm run verify:mainnet" },
+            { label: "LIVE WEB APP", value: "https://mohar-nine.vercel.app" },
+            { label: "CELO MAINNET (42220)", value: "ERC-8004 #10307 · Self #289 & #291" },
+            { label: "ZERO-KEY VERIFIER", value: "github.com/bishalnium/Mohar" },
           ].map((item) => (
             <div
               key={item.label}

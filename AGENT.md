@@ -1,6 +1,13 @@
 # AGENT.md — Mohar Architecture & Automated Reviewer Guide
 
-Mohar is a **zero-secret Agent Firewall, 1-per-human sybil-protected regional commerce platform, and 120 FPS native Android Hardware Biometric Co-Signer** built on Celo for the *Agents Open for Business* hackathon.
+Mohar is a **zero-secret AI procurement firewall, 1-per-human sybil-protected regional storefront (built for Bishal Pritam Chowdhury — NeuralNest Developer Desk), and 120 FPS native Android Hardware Biometric Co-Signer** running live on **Celo Mainnet (`42220`)** at `https://mohar-nine.vercel.app`.
+
+### Live Celo Mainnet Verified Proofs
+- **ERC-8004 Identity `#10307`:** `0x0dc08035dc3f5830c607564d33b824dc2dcad1c1ad7eb442471b6da6c581d02a` (`ERC-8021=mohar,celo_a6158fa5c21b`)
+- **ERC-8004 Reputation (`100/100`):** `0xeae433e8ac3a8ad5fb3a05294e384a5ecb4befb794c4f5caafed30e3c3adcad0` (`ERC-8021=mohar,celo_a6158fa5c21b`)
+- **Track 2 Agent Vault Celo Mainnet x402 Payment (`$0.005 USDC` → `gateway.usebuy.ai/v1/social/reddit/posts/search`):** `0x3215ac508f5f82947af83ea9d74d50f16d081f857b77cbe1c33a882ee6bc08c7`
+- **Track 3 Self Agent ID Celo Mainnet x402 Payment (`$0.002 USDC` gasless EIP-3009 via `api.x402.celo.org`):** `0x56bd31e5419d4bdcf6671ed716f43b917bc5d78cd5a9d6b2c80f79221ec057a8`
+- **Self Agent IDs on Celo Mainnet (`0xaC3DF9ABf80d0F5c020C06B04Cced27763355944`):** Primary `#289` (`0x1e846fcBBa98eE553F8B4e0B3b7dc52B333138CE`) + Same-Human Sibling `#291` (`0x1b9C7a7b3b7B169D4D964e16099c67A4636d5A5B`) sharing on-chain nullifier `16018119...9680`.
 
 ---
 
