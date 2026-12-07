@@ -123,7 +123,30 @@ export function Navbar({ networkLabel, networkKey = "mainnet" }: NavbarProps) {
               MiniPay
             </span>
           )}
-          <span className="hidden items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/12 px-3 py-1.5 font-mono text-[11px] font-medium text-emerald-200 sm:inline-flex">
+          <a
+            href="/downloads/mohar-android.apk"
+            download="Mohar-Android.apk"
+            title="Download Native 120 FPS Android Biometric Co-Signer APK"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A853]/35 bg-[#D4A853]/12 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#F0CF89] transition hover:border-[#D4A853]/65 hover:bg-[#D4A853]/22"
+          >
+            <svg
+              aria-hidden="true"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="5" y="2" width="14" height="20" rx="2.5" />
+              <line x1="12" y1="18" x2="12.01" y2="18" />
+            </svg>
+            <span className="hidden sm:inline">Android App</span>
+            <span className="sm:hidden">APK</span>
+          </a>
+          <span className="hidden items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/12 px-3 py-1.5 font-mono text-[11px] font-medium text-emerald-200 lg:inline-flex">
             <span className="relative flex h-2 w-2">
               <span className="beacon-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
