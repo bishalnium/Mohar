@@ -67,7 +67,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
       >
         <SectionBanner
           title="HOW IT WORKS"
-          subtitle="WEB STOREFRONT + MOBILE APP + GROQ AI + 5 LIVE GUARDS"
+          subtitle="NEURALNEST STORE + MOBILE APP + GEMINI AI + 5 LIVE GUARDS"
           accentColor={COLORS.teal}
           compact
         />
@@ -171,7 +171,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
               fontWeight="700"
               letterSpacing="1.8"
             >
-              AI COPILOT · groq-agent.ts
+              AI FIREWALL · GEMINI LIVE
             </text>
             <text
               x="50"
@@ -181,7 +181,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
               fontSize="26"
               fontWeight="700"
             >
-              Groq openai/gpt-oss-20b
+              Gemini 3.5 Flash-Lite
             </text>
             <text
               x="50"
@@ -467,7 +467,7 @@ export const Act4HowItWorks: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
               fontFamily={FONTS.mono}
               fontSize="17"
             >
-              • Beams Groq AI Risk to phone app
+              • Beams Gemini AI Risk to phone app
             </text>
             <text
               x="1330"

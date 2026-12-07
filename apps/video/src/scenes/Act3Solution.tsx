@@ -118,7 +118,7 @@ export const Act3Solution: React.FC<{ cues: CaptionCue[] }> = ({ cues }) => {
               maxWidth: 1380,
             }}
           >
-            Human-verified regional commerce on Celo — built as one synchronized Web &amp; Mobile platform.
+            Built for NeuralNest Developer Desk on Celo Mainnet (42220) — unified Web &amp; 120 FPS Android Guardian.
           </p>
 
           {/* Dual-Platform Pills (Web + Native Mobile Equally!) */}

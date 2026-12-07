@@ -20,10 +20,10 @@ const PIPELINE_STEPS = [
     title: "1-Per-Human ZK Gate",
     accent: COLORS.mint,
     lines: [
-      "verifyVerifiedTierGate()",
+      "Mainnet #289 & Sibling #291",
       "Verified BEFORE x402 settles",
-      "403 bots · 429 sibling ID",
-      "$0.002 human vs $0.050 surge",
+      "403 bots · 429 same-human",
+      "$0.002 USDC live (0x56bd...)",
     ],
   },
   {
@@ -32,33 +32,33 @@ const PIPELINE_STEPS = [
     title: "Zero-Secret Checkout",
     accent: COLORS.teal,
     lines: [
-      "assertVaultTokenHandle()",
-      "Only av_* inert tokens",
-      "redaction: blackout",
-      "sensitive_data_blocked",
+      "news.ycombinator.com blackout",
+      "price_over_max cap refusal",
+      "usebuy.ai Reddit Intel x402",
+      "$0.005 USDC live (0x3215...)",
     ],
   },
   {
     num: "03",
-    tag: "ALTANA + ANDROID",
-    title: "Caps & Fingerprint 2FA",
+    tag: "ANDROID 2FA + CAPS",
+    title: "Hardware Fingerprint",
     accent: COLORS.goldBright,
     lines: [
-      "Smart wallet 0xD4f1…77d1",
-      "$5/day cap · 1-tx revoke",
-      "BiometricPrompt Strong",
-      "MetaMask · Valora · MiniPay",
+      "120 FPS Kotlin Compose APK",
+      "Gemini AI Threat Firewall",
+      "BiometricPrompt Strong 2FA",
+      "1-Tap Reject & Freeze (423)",
     ],
   },
   {
     num: "04",
-    tag: "TEXTILE FX + 8021",
-    title: "2 bps Local Rebates",
+    tag: "ERC-8004 + TEXTILE",
+    title: "Identity & 2 bps FX",
     accent: COLORS.blue,
     lines: [
-      "api.textilecredit.com/v2",
+      "ERC-8004 Mainnet #10307",
+      "100/100 On-Chain Reputation",
       "wBRL · wARS · IDRX · cNGN",
-      "2 bps vs ~5% card FX",
       "ERC-8021 celo_a6158fa5",
     ],
   },
@@ -271,7 +271,7 @@ export const Act5CoreMechanism: React.FC<{ cues: CaptionCue[] }> = ({
               whiteSpace: "nowrap",
             }}
           >
-            VERIFIED ON CELO SEPOLIA (11142220)
+            VERIFIED LIVE ON CELO MAINNET (42220)
           </span>
           <div
             style={{
@@ -283,10 +283,10 @@ export const Act5CoreMechanism: React.FC<{ cues: CaptionCue[] }> = ({
               color: COLORS.white,
             }}
           >
-            <span>✓ x402 $0.002 &amp; $0.050 TXs</span>
-            <span>✓ Altana Grant / Exec / Revoke TXs</span>
-            <span>✓ Agent Vault Blackout</span>
-            <span>✓ 2 bps Live Quotes</span>
+            <span>✓ Agent Vault $0.005 TX</span>
+            <span>✓ Self #289 $0.002 TX</span>
+            <span>✓ Sibling #291 429 Block</span>
+            <span>✓ ERC-8004 #10307</span>
           </div>
         </div>
       </div>
